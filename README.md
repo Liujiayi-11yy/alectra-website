@@ -26,7 +26,7 @@
 - **Sitemap**：`sitemap.xml` 包含 6 个正式页面 URL；`robots.txt` 声明 Sitemap 并屏蔽带 `?interest=` 的询价预填参数页。
 - **Social preview**：每页新增 1200×630 的 `og:image`（`assets/img/og/`）和 Twitter Card 标签。
 - **Meta**：Products description 从 181 字符缩到 143；新增 robots、author、og:site_name、og:locale。
-- **内部链接清理**：主导航/Footer 的 Home 链接统一为 `./`；产品卡预填链接加 `rel="nofollow"`，Sitemap 只列出干净 URL。
+- **内部链接清理**：主导航/Footer 的 Home 链接统一为 `./`；产品卡预填信息改用 `#interest=…&product=…` 的 URL fragment，不产生可爬取的 query 参数页；Sitemap 只列出干净 URL。旧的 `?interest=` 链接仍兼容。
 - **AI 可读性**：仓库根目录有 `llms.txt`，概括主要页面和制造能力。它是可选项，不是 Google 排名因素。
 - **性能细节**：预加载两款主要 woff2 字体；新增的厂图和材料图使用 WebP，并设置宽高与懒加载。
 
@@ -35,7 +35,7 @@
 ## 交互功能
 
 - **Products 筛选**：按 All / Industrial / IoT & Telecom / Consumer & Audio / Fabrication 筛选 12 张产品卡；`aria-pressed` 和状态文案同步。
-- **产品关联询价**：产品卡的 “Request a quote” 带 `interest` 和 `product` 参数跳到 Contact，自动选中需求并预填项目描述。
+- **产品关联询价**：产品卡的 “Request a quote” 用 URL fragment 带着 `interest` 和 `product` 跳到 Contact，自动滚到表单、选中需求并预填项目描述。
 - **项目表单**：姓名、邮箱、项目描述必填校验；通过后生成预填邮件，调用系统邮件客户端。静态站不发送任何数据。
 - **质量检验 / FAQ**：原生 `<details>` 手风琴，一次展开一项；Contact 现在有 8 条 FAQ。
 - **移动菜单**：原生 `<dialog>`，支持 Escape、焦点返回和锁定页面滚动。

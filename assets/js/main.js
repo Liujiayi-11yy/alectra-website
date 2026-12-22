@@ -236,8 +236,11 @@
       });
     });
 
-    // Deep links from the product portfolio pre-select the brief and add context.
+    // Product links carry their context in the fragment so the clean contact
+    // URL remains the single indexable page. Legacy ?interest= links still work.
     const query = new URLSearchParams(window.location.search);
+    const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const getPrefill = (key) => query.get(key) || fragment.get(key) || '';
     const interestMap = {
       pcb: 'PCB fabrication',
       pcba: 'SMT / PCBA assembly',
@@ -245,15 +248,20 @@
       turnkey: 'Full turnkey & box build',
       general: 'Not sure yet',
     };
-    const interest = query.get('interest') || '';
+    const interest = getPrefill('interest');
     const needSelect = quoteForm.querySelector('#need');
     if (needSelect && Object.prototype.hasOwnProperty.call(interestMap, interest)) {
       needSelect.value = interest;
     }
-    const productInterest = (query.get('product') || '').trim().slice(0, 120);
+    const productInterest = getPrefill('product').trim().slice(0, 120);
     const detailsField = quoteForm.querySelector('#details');
     if (detailsField && productInterest && !detailsField.value.trim()) {
       detailsField.value = `Product interest: ${productInterest}\n\n`;
+    }
+    if (fragment.has('interest') || fragment.has('product')) {
+      window.requestAnimationFrame(() => {
+        quoteForm.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      });
     }
 
     quoteForm.addEventListener('submit', (event) => {
