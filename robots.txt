@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /*?interest=
+
+Sitemap: https://liujiayi-11yy.github.io/alectra-website/sitemap.xml

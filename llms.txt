@@ -1,0 +1,18 @@
+# Alectra.com
+
+> Alectra.com is a PCB fabrication, SMT assembly, testing and turnkey electronics manufacturing partner in Fuyong, Shenzhen, China.
+
+## Core pages
+- [Home](https://liujiayi-11yy.github.io/alectra-website/): capabilities, industries, specialist builds and the DFM checklist.
+- [Products & capabilities](https://liujiayi-11yy.github.io/alectra-website/products.html): representative builds, materials and finishes, and manufacturing specifications.
+- [About](https://liujiayi-11yy.github.io/alectra-website/about.html): company story, factory floor, certifications, values, quality gates and process.
+- [Contact](https://liujiayi-11yy.github.io/alectra-website/contact.html): project-stage guidance, project brief form, next steps and FAQ.
+
+## Capability themes
+- PCB fabrication: 2–32 layers, HDI and laser microvias, heavy copper, rigid-flex, metal-core and PTFE laminates.
+- SMT assembly: 9 SMT lines and 4 DIP lines, 01005 and 0201 components, BGA/QFP/QFN/micro-BGA/PoP, 3D SPI and 100% AOI.
+- Testing and inspection: digital X-ray, flying probe, ICT and functional test, traceability documentation.
+- Turnkey: BOM sourcing, conformal coating or potting, cable assembly, box build and system integration.
+
+## Contact
+Project enquiries: sales@alectra.com
