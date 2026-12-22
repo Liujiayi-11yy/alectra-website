@@ -1,0 +1,330 @@
+/* Alectra.com — interactions, progressive enhancement, zero dependencies */
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const header = document.getElementById('site-header');
+  const progressBar = document.getElementById('scroll-progress-bar');
+  const yearEl = document.getElementById('year');
+
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- Header state + scroll progress ---------- */
+  let scrollTicking = false;
+  const updateScrollUI = () => {
+    const y = window.scrollY || root.scrollTop || 0;
+    if (header) header.classList.toggle('is-scrolled', y > 24);
+    if (progressBar) {
+      const max = root.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    scrollTicking = false;
+  };
+  const requestScrollUI = () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(updateScrollUI);
+  };
+  window.addEventListener('scroll', requestScrollUI, { passive: true });
+  window.addEventListener('resize', requestScrollUI);
+  updateScrollUI();
+
+  /* ---------- Reveal on scroll ---------- */
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -7% 0px' });
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ---------- Process trace line ---------- */
+  const processSection = document.getElementById('process');
+  if (processSection) {
+    if ('IntersectionObserver' in window) {
+      const processObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            processSection.classList.add('in-view');
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.12 });
+      processObserver.observe(processSection);
+    } else {
+      processSection.classList.add('in-view');
+    }
+  }
+
+  /* ---------- Stats count-up ---------- */
+  const counters = Array.from(document.querySelectorAll('.stat-number[data-count]'));
+  const numberFormatter = new Intl.NumberFormat('en-US');
+  const showFinalCounters = () => {
+    counters.forEach((el) => {
+      el.textContent = numberFormatter.format(Number(el.dataset.count || 0));
+    });
+  };
+  if (counters.length) {
+    const statsSection = document.querySelector('.stats');
+    if (reducedMotion.matches || !('IntersectionObserver' in window) || !window.requestAnimationFrame) {
+      showFinalCounters();
+    } else if (statsSection) {
+      let countersStarted = false;
+      const animateCounters = () => {
+        if (countersStarted) return;
+        countersStarted = true;
+        const duration = 1500;
+        const startTime = performance.now();
+        counters.forEach((el) => { el.textContent = '0'; });
+        const step = (now) => {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counters.forEach((el) => {
+            const target = Number(el.dataset.count || 0);
+            el.textContent = numberFormatter.format(Math.round(target * eased));
+          });
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            showFinalCounters();
+          }
+        };
+        window.requestAnimationFrame(step);
+      };
+      const statsObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.35 });
+      statsObserver.observe(statsSection);
+    }
+  }
+
+  /* ---------- Product portfolio filter ---------- */
+  const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
+  const productCards = Array.from(document.querySelectorAll('.product-card'));
+  const filterStatus = document.getElementById('filter-status');
+  if (filterButtons.length && productCards.length) {
+    const applyFilter = (filter) => {
+      let shown = 0;
+      productCards.forEach((card) => {
+        const categories = (card.dataset.categories || '').split(/\s+/).filter(Boolean);
+        const match = filter === 'all' || categories.includes(filter);
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      filterButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', button.dataset.filter === filter ? 'true' : 'false');
+      });
+      if (filterStatus) {
+        filterStatus.textContent = `Showing ${shown} of ${productCards.length} builds`;
+      }
+    };
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => applyFilter(button.dataset.filter || 'all'));
+    });
+  }
+
+  /* ---------- Mobile menu ---------- */
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuToggle = document.getElementById('menu-toggle');
+  const menuClose = document.getElementById('menu-close');
+  if (mobileMenu && menuToggle && menuClose) {
+    const openMenu = () => {
+      if (typeof mobileMenu.showModal === 'function') {
+        mobileMenu.showModal();
+      } else {
+        mobileMenu.setAttribute('open', '');
+      }
+      root.classList.add('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuClose.focus();
+    };
+    const closeMenu = () => {
+      if (typeof mobileMenu.close === 'function' && mobileMenu.open) {
+        mobileMenu.close();
+      } else {
+        mobileMenu.removeAttribute('open');
+        root.classList.remove('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.focus();
+      }
+    };
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    mobileMenu.addEventListener('click', (event) => {
+      if (event.target === mobileMenu) closeMenu();
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+    mobileMenu.addEventListener('close', () => {
+      root.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.focus();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1040 && mobileMenu.open) mobileMenu.close();
+    });
+  }
+
+  /* ---------- Project brief: validate, then open a pre-filled email ---------- */
+  const quoteForm = document.getElementById('quote-form');
+  if (quoteForm) {
+    const formStatus = document.getElementById('form-status');
+    const fields = {
+      name: {
+        el: quoteForm.querySelector('#name'),
+        error: quoteForm.querySelector('#name-error'),
+      },
+      email: {
+        el: quoteForm.querySelector('#email'),
+        error: quoteForm.querySelector('#email-error'),
+      },
+      details: {
+        el: quoteForm.querySelector('#details'),
+        error: quoteForm.querySelector('#details-error'),
+      },
+    };
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const validators = {
+      name: (value) => value.trim() ? '' : 'Please tell us your name.',
+      email: (value) => {
+        const clean = value.trim();
+        if (!clean) return 'Please add your work email.';
+        return emailPattern.test(clean) ? '' : 'That email address does not look right.';
+      },
+      details: (value) => value.trim() ? '' : 'Add a few project details so we can route your brief.',
+    };
+    const setFieldError = (key, message) => {
+      const field = fields[key];
+      if (!field) return;
+      const wrapper = field.el.closest('.field');
+      field.error.textContent = message;
+      if (message) {
+        field.el.setAttribute('aria-invalid', 'true');
+        wrapper.classList.add('has-error');
+      } else {
+        field.el.removeAttribute('aria-invalid');
+        wrapper.classList.remove('has-error');
+      }
+    };
+    const validateField = (key) => {
+      const message = validators[key](fields[key].el.value);
+      setFieldError(key, message);
+      return !message;
+    };
+
+    Object.keys(fields).forEach((key) => {
+      fields[key].el.addEventListener('input', () => {
+        if (fields[key].el.getAttribute('aria-invalid') === 'true') validateField(key);
+      });
+      fields[key].el.addEventListener('blur', () => {
+        if (fields[key].el.value.trim()) validateField(key);
+      });
+    });
+
+    // Deep links from the product portfolio pre-select the brief and add context.
+    const query = new URLSearchParams(window.location.search);
+    const interestMap = {
+      pcb: 'PCB fabrication',
+      pcba: 'SMT / PCBA assembly',
+      testing: 'Testing & inspection',
+      turnkey: 'Full turnkey & box build',
+      general: 'Not sure yet',
+    };
+    const interest = query.get('interest') || '';
+    const needSelect = quoteForm.querySelector('#need');
+    if (needSelect && Object.prototype.hasOwnProperty.call(interestMap, interest)) {
+      needSelect.value = interest;
+    }
+    const productInterest = (query.get('product') || '').trim().slice(0, 120);
+    const detailsField = quoteForm.querySelector('#details');
+    if (detailsField && productInterest && !detailsField.value.trim()) {
+      detailsField.value = `Product interest: ${productInterest}\n\n`;
+    }
+
+    quoteForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      formStatus.textContent = '';
+      formStatus.classList.remove('is-success');
+
+      let firstInvalid = null;
+      Object.keys(fields).forEach((key) => {
+        const valid = validateField(key);
+        if (!valid && !firstInvalid) firstInvalid = fields[key].el;
+      });
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const getValue = (name) => String(quoteForm.elements.namedItem(name)?.value || '').trim();
+      const getOptionText = (name) => {
+        const select = quoteForm.elements.namedItem(name);
+        if (!select || !select.options || select.selectedIndex < 0) return '';
+        return String(select.options[select.selectedIndex].textContent || '').trim();
+      };
+      const name = getValue('name');
+      const email = getValue('email');
+      const company = getValue('company');
+      const stage = getOptionText('stage') || 'Not specified';
+      const need = getOptionText('need') || 'Not specified';
+      const details = getValue('details');
+
+      const subject = `Project inquiry — ${company || name} — ${need}`;
+      const bodyLines = [
+        'Hello Alectra.com team,',
+        '',
+        "I'd like to discuss a project.",
+        '',
+        `Name: ${name}`,
+        `Email: ${email}`,
+        company ? `Company: ${company}` : null,
+        `Project stage: ${stage}`,
+        `Capability needed: ${need}`,
+        '',
+        'Project details:',
+        details,
+        '',
+        'Thank you.',
+        name,
+      ].filter((line) => line !== null);
+
+      const mailto = `mailto:sales@alectra.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\r\n'))}`;
+
+      const strong = document.createElement('strong');
+      strong.textContent = 'Email draft ready. ';
+      const fallbackLink = document.createElement('a');
+      fallbackLink.href = mailto;
+      fallbackLink.textContent = 'Open the draft again';
+      const directLink = document.createElement('a');
+      directLink.href = 'mailto:sales@alectra.com';
+      directLink.textContent = 'sales@alectra.com';
+
+      formStatus.append(
+        strong,
+        'Your email app should open with the brief filled in. ',
+        fallbackLink,
+        ' or email ',
+        directLink,
+        ' directly.'
+      );
+      formStatus.classList.add('is-success');
+      formStatus.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      window.location.href = mailto;
+    });
+  }
+})();
