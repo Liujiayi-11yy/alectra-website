@@ -268,6 +268,11 @@
     const INQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(INQUIRY_EMAIL)}`;
     const INQUIRY_OWNER = '刘佳怡';
     const CLASS_INQUIRY_ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
+    const deliveryTimeout = (ms) => {
+      const controller = new AbortController();
+      window.setTimeout(() => controller.abort(), ms);
+      return controller.signal;
+    };
     const submitButton = quoteForm.querySelector('button[type="submit"]');
     const submitLabel = quoteForm.querySelector('.form-submit-label');
     const defaultLabel = submitLabel ? submitLabel.textContent : '';
@@ -341,6 +346,7 @@
       try {
         const emailDelivery = fetch(INQUIRY_ENDPOINT, {
           method: 'POST',
+          signal: deliveryTimeout(20000),
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
@@ -375,6 +381,7 @@
         // The class system attributes this submission to the owner's real name.
         const classDelivery = fetch(CLASS_INQUIRY_ENDPOINT, {
           method: 'POST',
+          signal: deliveryTimeout(15000),
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
