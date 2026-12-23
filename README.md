@@ -4,7 +4,9 @@
 
 **线上地址：** https://liujiayi-11yy.github.io/alectra-website/
 
-![Alectra.com 四页版总览](preview.png)
+![Alectra.com 四页版总览](previews/overview.png)
+
+本轮新增内容总览：`previews/upgrade-highlights.png`
 
 ## 四个主导航页面
 
@@ -36,7 +38,7 @@
 
 - **Products 筛选**：按 All / Industrial / IoT & Telecom / Consumer & Audio / Fabrication 筛选 12 张产品卡；`aria-pressed` 和状态文案同步。
 - **产品关联询价**：产品卡的 “Request a quote” 用 URL fragment 带着 `interest` 和 `product` 跳到 Contact，自动滚到表单、选中需求并预填项目描述。
-- **项目表单**：姓名、邮箱、项目描述必填校验；通过后生成预填邮件，调用系统邮件客户端。静态站不发送任何数据。
+- **项目表单**：姓名、邮箱、项目描述必填校验；通过后由浏览器异步提交给 FormSubmit，由其把询盘发送到 `2280910143@qq.com`，页面内显示发送结果，不跳转、不打开邮件客户端。发送失败时提供直接发邮件的备用链接。
 - **质量检验 / FAQ**：原生 `<details>` 手风琴，一次展开一项；Contact 现在有 8 条 FAQ。
 - **移动菜单**：原生 `<dialog>`，支持 Escape、焦点返回和锁定页面滚动。
 - **动效**：首屏入场、滚动显现、数字递增、流程连线生长、图片悬停缩放；支持 `prefers-reduced-motion`。
@@ -49,9 +51,9 @@
 
 ## 联系表单说明
 
-当前是纯静态站：点击 **Create email brief** 后会打开一封发给 `sales@alectra.com` 的预填邮件。页面明确提示 “Nothing is sent until you press Send”。
+当前是纯静态站，询盘通过 FormSubmit 的 AJAX 接口投递到 `2280910143@qq.com`；全站公开的联系邮箱也已同步为该地址。点击 **Send inquiry** 后，页面会显示 Sending…，成功后显示 Thank you 并清空表单，失败则显示错误提示和邮件备用链接。`assets/js/main.js` 负责校验、蜜罐检查、提交与状态展示。
 
-改成后端接口提交：把 `assets/js/main.js` 中成功后的 `window.location.href = mailto` 换成接口请求。请确认 `sales@alectra.com` 已启用。
+**上线后首次启用：** 需要先打开 `2280910143@qq.com` 收件箱中 FormSubmit 发来的激活邮件并点击确认链接（检查垃圾邮件）。未激活期间提交会被 FormSubmit 暂存，激活后补发；激活是一次性的。若更改收件邮箱，需要重新激活。需要修改收件地址时，请同时更新 `contact.html` 的表单 `action`、公开的 `mailto:`/纯文本邮箱，以及 `assets/js/main.js` 中的 `INQUIRY_EMAIL`。
 
 ## 发布前请核对
 
@@ -79,7 +81,7 @@ Alectra.com/
 │       ├── og/                 # 4 张 1200×630 社交分享图
 │       ├── about-*.webp        # 工厂实景图集
 │       └── products/           # 12 张产品图
-└── preview.png                # 四页总览预览
+└── previews/                   # 桌面 / 手机首屏、overview、upgrade-highlights
 ```
 
 之前的单文件版本 `Alectra.com.html` 是历史单页文件；新版以本目录为准。

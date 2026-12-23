@@ -2273,9 +2273,20 @@ button { color: inherit; }
   background: rgba(11, 122, 102, 0.09);
   color: #0b3d36;
 }
+.form-status.is-error {
+  padding: 12px 14px;
+  border: 1px solid #c7876e;
+  border-radius: 2px;
+  background: #fff1ea;
+  color: #792b17;
+}
+.form-status.is-pending { color: #385965; }
+.form-status.is-error a { color: #792b17; }
 .form-status strong { font-weight: 700; }
 .form-status a { color: #075a4e; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .form-status a:hover { color: #071923; }
+.form-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-submit:disabled { cursor: wait; opacity: 0.72; }
 
 /* ---------- Footer ---------- */
 .site-footer {

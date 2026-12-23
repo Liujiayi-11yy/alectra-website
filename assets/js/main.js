@@ -180,7 +180,7 @@
     });
   }
 
-  /* ---------- Project brief: validate, then open a pre-filled email ---------- */
+  /* ---------- Project brief: validate, then deliver it to the inquiry inbox ---------- */
   const quoteForm = document.getElementById('quote-form');
   if (quoteForm) {
     const formStatus = document.getElementById('form-status');
@@ -264,10 +264,27 @@
       });
     }
 
-    quoteForm.addEventListener('submit', (event) => {
+    const INQUIRY_EMAIL = '2280910143@qq.com';
+    const INQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(INQUIRY_EMAIL)}`;
+    const submitButton = quoteForm.querySelector('button[type="submit"]');
+    const submitLabel = quoteForm.querySelector('.form-submit-label');
+    const defaultLabel = submitLabel ? submitLabel.textContent : '';
+    const setStatus = (state, text) => {
+      formStatus.classList.remove('is-pending', 'is-success', 'is-error');
+      if (state) formStatus.classList.add(`is-${state}`);
+      formStatus.textContent = text;
+    };
+
+    quoteForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      formStatus.textContent = '';
-      formStatus.classList.remove('is-success');
+      if (submitButton && submitButton.disabled) return;
+
+      setStatus('', '');
+      formStatus.classList.remove('is-success', 'is-error');
+
+      // Honeypot submissions are dropped silently without contacting the provider.
+      const honey = quoteForm.elements.namedItem('_honey');
+      if (honey && String(honey.value || '').trim()) return;
 
       let firstInvalid = null;
       Object.keys(fields).forEach((key) => {
@@ -291,8 +308,9 @@
       const stage = getOptionText('stage') || 'Not specified';
       const need = getOptionText('need') || 'Not specified';
       const details = getValue('details');
+      const subject = `Project inquiry — ${company || name} — ${need}`.replace(/[\r\n]+/g, ' ').slice(0, 180);
 
-      const subject = `Project inquiry — ${company || name} — ${need}`;
+      // The fallback uses the visitor's own mail client; the form itself uses AJAX.
       const bodyLines = [
         'Hello Alectra.com team,',
         '',
@@ -310,29 +328,63 @@
         'Thank you.',
         name,
       ].filter((line) => line !== null);
+      const fallbackHref = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\r\n'))}`;
 
-      const mailto = `mailto:sales@alectra.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\r\n'))}`;
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-busy', 'true');
+      }
+      if (submitLabel) submitLabel.textContent = 'Sending…';
+      setStatus('pending', 'Sending your inquiry…');
 
-      const strong = document.createElement('strong');
-      strong.textContent = 'Email draft ready. ';
-      const fallbackLink = document.createElement('a');
-      fallbackLink.href = mailto;
-      fallbackLink.textContent = 'Open the draft again';
-      const directLink = document.createElement('a');
-      directLink.href = 'mailto:sales@alectra.com';
-      directLink.textContent = 'sales@alectra.com';
+      try {
+        const response = await fetch(INQUIRY_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            company,
+            stage,
+            need,
+            message: details,
+            _replyto: email,
+            _subject: `New inquiry — ${subject}`,
+            _template: 'table',
+            _captcha: 'false',
+            site_url: window.location.origin,
+            page: window.location.pathname,
+          }),
+        });
 
-      formStatus.append(
-        strong,
-        'Your email app should open with the brief filled in. ',
-        fallbackLink,
-        ' or email ',
-        directLink,
-        ' directly.'
-      );
-      formStatus.classList.add('is-success');
-      formStatus.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-      window.location.href = mailto;
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (_) {
+          // A non-JSON response is handled as a delivery failure below.
+        }
+        const accepted = response.ok && result && (result.success === true || result.success === 'true');
+        if (!accepted) throw new Error('Inquiry delivery was not accepted.');
+
+        setStatus('success', 'Thank you — your inquiry has been sent. We will be in touch soon.');
+        quoteForm.reset();
+      } catch (_) {
+        setStatus('error', 'We could not send your inquiry. Please try again, or ');
+        const fallbackLink = document.createElement('a');
+        fallbackLink.href = fallbackHref;
+        fallbackLink.textContent = `email us at ${INQUIRY_EMAIL}`;
+        formStatus.append(fallbackLink, '.');
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-busy');
+        }
+        if (submitLabel) submitLabel.textContent = defaultLabel;
+        formStatus.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      }
     });
   }
 })();
