@@ -2281,6 +2281,13 @@ button { color: inherit; }
   color: #792b17;
 }
 .form-status.is-pending { color: #385965; }
+.form-status.is-warning {
+  padding: 12px 14px;
+  border: 1px solid #c9a15a;
+  border-radius: 2px;
+  background: #fff7e8;
+  color: #65430e;
+}
 .form-status.is-error a { color: #792b17; }
 .form-status strong { font-weight: 700; }
 .form-status a { color: #075a4e; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }

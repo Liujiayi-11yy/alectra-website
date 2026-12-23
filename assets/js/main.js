@@ -266,11 +266,13 @@
 
     const INQUIRY_EMAIL = '2280910143@qq.com';
     const INQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(INQUIRY_EMAIL)}`;
+    const INQUIRY_OWNER = '刘佳怡';
+    const CLASS_INQUIRY_ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
     const submitButton = quoteForm.querySelector('button[type="submit"]');
     const submitLabel = quoteForm.querySelector('.form-submit-label');
     const defaultLabel = submitLabel ? submitLabel.textContent : '';
     const setStatus = (state, text) => {
-      formStatus.classList.remove('is-pending', 'is-success', 'is-error');
+      formStatus.classList.remove('is-pending', 'is-success', 'is-warning', 'is-error');
       if (state) formStatus.classList.add(`is-${state}`);
       formStatus.textContent = text;
     };
@@ -280,7 +282,6 @@
       if (submitButton && submitButton.disabled) return;
 
       setStatus('', '');
-      formStatus.classList.remove('is-success', 'is-error');
 
       // Honeypot submissions are dropped silently without contacting the provider.
       const honey = quoteForm.elements.namedItem('_honey');
@@ -338,7 +339,7 @@
       setStatus('pending', 'Sending your inquiry…');
 
       try {
-        const response = await fetch(INQUIRY_ENDPOINT, {
+        const emailDelivery = fetch(INQUIRY_ENDPOINT, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -358,19 +359,67 @@
             site_url: window.location.origin,
             page: window.location.pathname,
           }),
+        }).then(async (response) => {
+          let result = null;
+          try {
+            result = await response.json();
+          } catch (_) {
+            // A non-JSON response is handled as a delivery failure.
+          }
+          if (!(response.ok && result && (result.success === true || result.success === 'true'))) {
+            throw new Error('Email delivery was not accepted.');
+          }
+          return result;
         });
 
-        let result = null;
-        try {
-          result = await response.json();
-        } catch (_) {
-          // A non-JSON response is handled as a delivery failure below.
-        }
-        const accepted = response.ok && result && (result.success === true || result.success === 'true');
-        if (!accepted) throw new Error('Inquiry delivery was not accepted.');
+        // The class system attributes this submission to the owner's real name.
+        const classDelivery = fetch(CLASS_INQUIRY_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            source: INQUIRY_OWNER,
+            name,
+            email,
+            company,
+            message: details,
+            stage,
+            need,
+            site_url: window.location.origin,
+            page: window.location.pathname,
+            _honey: '',
+          }),
+        }).then(async (response) => {
+          let result = null;
+          try {
+            result = await response.json();
+          } catch (_) {
+            // A non-JSON response is handled as a class-system failure.
+          }
+          return {
+            accepted: Boolean(response.ok && result && (result.success === true || result.success === 'true')),
+            message: result && result.message ? String(result.message) : '',
+          };
+        }).catch(() => ({ accepted: false, message: 'Network error' }));
 
-        setStatus('success', 'Thank you — your inquiry has been sent. We will be in touch soon.');
-        quoteForm.reset();
+        const [emailResult, classResult] = await Promise.allSettled([emailDelivery, classDelivery]);
+        const emailAccepted = emailResult.status === 'fulfilled';
+        const classAccepted = classResult.status === 'fulfilled' && classResult.value.accepted;
+
+        if (emailAccepted && classAccepted) {
+          setStatus('success', 'Thank you — your inquiry has been sent. We will be in touch soon.');
+          quoteForm.reset();
+        } else if (emailAccepted) {
+          // The visitor's inquiry reached the inbox; never encourage a duplicate send.
+          const detail = classResult.status === 'fulfilled' ? classResult.value.message : '';
+          console.warn('Inquiry was emailed, but the class-system submission was not confirmed.', detail);
+          setStatus('warning', 'Thank you — your inquiry has been sent by email. We will be in touch soon.');
+          quoteForm.reset();
+        } else {
+          throw new Error('Email delivery was not accepted.');
+        }
       } catch (_) {
         setStatus('error', 'We could not send your inquiry. Please try again, or ');
         const fallbackLink = document.createElement('a');
