@@ -4586,3 +4586,6 @@ button { color: inherit; }
   .hiw-hero-collage { min-height: 270px; }
   .hiw-hero-chip { display: none; }
 }
+
+/* Six-link primary navigation */
+.nav-desktop { gap: clamp(15px, 1.55vw, 25px); }
