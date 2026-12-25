@@ -7,6 +7,8 @@
 - [Products & capabilities](https://liujiayi-11yy.github.io/alectra-website/products.html): representative builds, materials and finishes, and manufacturing specifications.
 - [About](https://liujiayi-11yy.github.io/alectra-website/about.html): company story, factory floor, certifications, values, quality gates and process.
 - [Contact](https://liujiayi-11yy.github.io/alectra-website/contact.html): project-stage guidance, project brief form, next steps and FAQ.
+- [How It Works](https://liujiayi-11yy.github.io/alectra-website/how-it-works.html): the six-step path from inquiry to shipping.
+- [Frequently Asked Questions](https://liujiayi-11yy.github.io/alectra-website/faq.html): ten answers on pricing, lead times, fabrication, materials, assembly, quality and shipping.
 
 ## Capability themes
 - PCB fabrication: 2–32 layers, HDI and laser microvias, heavy copper, rigid-flex, metal-core and PTFE laminates.

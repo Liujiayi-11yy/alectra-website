@@ -19,6 +19,12 @@
 
 四个主导航页面共用同一套 Header、全屏移动菜单和五栏 Footer；当前页面会在导航中高亮并带 `aria-current="page"`。
 
+## 新增支持页面
+
+- `faq.html` — **Frequently Asked Questions**：5 个主题分区、10 条问答、每区配图、顶部热门问题卡、底部 Contact us CTA。
+- `how-it-works.html` — **How It Works**：六步流程（Inquiry → Quote → Prototype → Confirmation → Production → Shipping），每步一个标题 + 一句话 + 配图，底部 Get a Quote CTA。
+- 两个页面都已加入全站 Footer 的 Explore 栏、sitemap.xml 和 llms.txt。
+
 另有 **Privacy Policy** 和 **Terms of Use** 两个法律/信任页面，从 Footer 的 Company 栏进入，也可直接打开 `privacy.html` / `terms.html`。它们不属于主导航四页。
 
 ## SEO 与分享优化（本轮新增）
