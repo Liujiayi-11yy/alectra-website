@@ -444,3 +444,188 @@
     });
   }
 })();
+
+/* ---------- Get a Quote: validate, then deliver the RFQ to the inquiry inbox ---------- */
+(() => {
+  'use strict';
+
+  const form = document.getElementById('quote-request-form');
+  if (!form) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const status = document.getElementById('quote-request-status');
+  const submitButton = form.querySelector('button[type="submit"]');
+  const submitLabel = form.querySelector('.form-submit-label');
+  const defaultLabel = submitLabel ? submitLabel.textContent : '';
+  const INQUIRY_EMAIL = '2280910143@qq.com';
+  const INQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(INQUIRY_EMAIL)}`;
+  const INQUIRY_OWNER = '刘佳怡';
+  const CLASS_INQUIRY_ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
+  const deliveryTimeout = (ms) => {
+    const controller = new AbortController();
+    window.setTimeout(() => controller.abort(), ms);
+    return controller.signal;
+  };
+  const setStatus = (state, text) => {
+    status.classList.remove('is-pending', 'is-success', 'is-warning', 'is-error');
+    if (state) status.classList.add(`is-${state}`);
+    status.textContent = text;
+  };
+  const text = (value) => String(value || '').trim();
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submitButton && submitButton.disabled) return;
+    setStatus('', '');
+
+    const honey = form.elements.namedItem('_honey');
+    if (honey && text(honey.value)) return;
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const getValue = (name) => text(form.elements.namedItem(name)?.value);
+    const name = getValue('name');
+    const email = getValue('email');
+    const company = getValue('company');
+    const quantity = getValue('quantity');
+    const layers = getValue('layers');
+    const size = getValue('size');
+    const thickness = getValue('thickness');
+    const finish = getValue('finish');
+    const leadtime = getValue('leadtime');
+    const gerber = text(form.querySelector('input[name="gerber"]:checked')?.value);
+    const notes = getValue('notes');
+    const subject = `Quote request — ${company || name} — ${layers} layers / ${quantity} pcs`.replace(/[\r\n]+/g, ' ').slice(0, 180);
+    const bodyLines = [
+      'Hello Alectra.com team,',
+      '',
+      'I would like to request a quote.',
+      '',
+      `Name: ${name}`,
+      `Email: ${email}`,
+      company ? `Company: ${company}` : null,
+      '',
+      'Project specification:',
+      `Quantity: ${quantity}`,
+      `Layers: ${layers}`,
+      `Board dimensions: ${size}`,
+      `Board thickness: ${thickness}`,
+      `Surface finish: ${finish}`,
+      `Lead time: ${leadtime}`,
+      `Gerber files available: ${gerber}`,
+      '',
+      'Project notes:',
+      notes || '—',
+      '',
+      'Thank you.',
+      name,
+    ].filter((line) => line !== null);
+    const message = bodyLines.join('\n');
+    const fallbackHref = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\r\n'))}`;
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-busy', 'true');
+    }
+    if (submitLabel) submitLabel.textContent = 'Sending…';
+    setStatus('pending', 'Sending your quote request…');
+
+    try {
+      const emailDelivery = fetch(INQUIRY_ENDPOINT, {
+        method: 'POST',
+        signal: deliveryTimeout(20000),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          company,
+          message,
+          _replyto: email,
+          _subject: `New quote request — ${subject}`,
+          _template: 'table',
+          _captcha: 'false',
+          site_url: window.location.origin,
+          page: window.location.pathname,
+        }),
+      }).then(async (response) => {
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (_) {
+          // A non-JSON response is handled as a delivery failure.
+        }
+        if (!(response.ok && result && (result.success === true || result.success === 'true'))) {
+          throw new Error('Email delivery was not accepted.');
+        }
+        return result;
+      });
+
+      const classDelivery = fetch(CLASS_INQUIRY_ENDPOINT, {
+        method: 'POST',
+        signal: deliveryTimeout(15000),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          source: INQUIRY_OWNER,
+          name,
+          email,
+          company,
+          message,
+          stage: 'Quote request',
+          need: `${layers} layers / ${finish}`,
+          site_url: window.location.origin,
+          page: window.location.pathname,
+          _honey: '',
+        }),
+      }).then(async (response) => {
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (_) {
+          // A non-JSON response is handled as a class-system failure.
+        }
+        return {
+          accepted: Boolean(response.ok && result && (result.success === true || result.success === 'true')),
+          message: result && result.message ? String(result.message) : '',
+        };
+      }).catch(() => ({ accepted: false, message: 'Network error' }));
+
+      const [emailResult, classResult] = await Promise.allSettled([emailDelivery, classDelivery]);
+      const emailAccepted = emailResult.status === 'fulfilled';
+      const classAccepted = classResult.status === 'fulfilled' && classResult.value.accepted;
+
+      if (emailAccepted && classAccepted) {
+        setStatus('success', 'Thank you — your quote request has been sent. We will review it and reply by email.');
+        form.reset();
+      } else if (emailAccepted) {
+        const detail = classResult.status === 'fulfilled' ? classResult.value.message : '';
+        console.warn('Quote request was emailed, but the class-system submission was not confirmed.', detail);
+        setStatus('warning', 'Thank you — your quote request has been sent by email. We will review it and reply soon.');
+        form.reset();
+      } else {
+        throw new Error('Email delivery was not accepted.');
+      }
+    } catch (_) {
+      setStatus('error', 'We could not send your quote request. Please try again, or ');
+      const fallbackLink = document.createElement('a');
+      fallbackLink.href = fallbackHref;
+      fallbackLink.textContent = `email us at ${INQUIRY_EMAIL}`;
+      status.append(fallbackLink, '.');
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+      }
+      if (submitLabel) submitLabel.textContent = defaultLabel;
+      status.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    }
+  });
+})();

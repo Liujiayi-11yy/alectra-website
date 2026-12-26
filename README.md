@@ -1,4 +1,4 @@
-# Alectra.com — 英文官网（六页导航 + 内容扩充版）
+# Alectra.com — 英文官网（八页导航 + 内容扩充版）
 
 按选定的 **01 · 深蓝蓝图（Precision Blueprint）** 方向制作。全英文、全无衬线字体，纯 HTML / CSS / JS，无构建步骤。
 
@@ -8,7 +8,7 @@
 
 本轮新增内容总览：`previews/upgrade-highlights.png`
 
-## 六个主导航页面
+## 八个主导航页面
 
 | 文件 | 导航名称 | 内容 |
 |---|---|---|
@@ -18,8 +18,10 @@
 | `contact.html` | Contact | 直接联系方式、项目咨询表单、**Prototype / Pilot / Production 三阶段指引**、后续流程、**8 条 FAQ** |
 | `faq.html` | FAQ | 5 个主题分区、10 条问答、5 张配图、热门问题卡和 Contact us CTA |
 | `how-it-works.html` | How It Works | 6 步流程、每步标题 + 一句话 + 配图、Get a Quote CTA |
+| `shipping.html` | Shipping | Shipping & Delivery：包装、交期、运费与 EXW/FOB 贸易条款、物流追踪四块内容；未确定事项写明以报价单为准 |
+| `quote.html` | Quote | Get a Quote：数量、层数、尺寸、板厚、表面处理、交期、Gerber 文件和邮箱的 RFQ 表单，接入与 Contact 相同的提交渠道 |
 
-六个主导航页面共用同一套 Header（桌面 + 手机菜单均 6 项）和五栏 Footer；当前页面会在导航中高亮并带 `aria-current="page"`。
+八个主导航页面共用同一套 Header（桌面 + 手机菜单均 8 项）和五栏 Footer；当前页面会在导航中高亮并带 `aria-current="page"`。
 
 ## 新增支持页面
 
@@ -27,7 +29,7 @@
 - `how-it-works.html` — **How It Works**：六步流程（Inquiry → Quote → Prototype → Confirmation → Production → Shipping），每步一个标题 + 一句话 + 配图，底部 Get a Quote CTA。
 - 两个页面都已加入全站 Header 桌面导航、手机菜单、Footer 的 Explore 栏、sitemap.xml 和 llms.txt。
 
-另有 **Privacy Policy** 和 **Terms of Use** 两个法律/信任页面，从 Footer 的 Company 栏进入，也可直接打开 `privacy.html` / `terms.html`。它们不计入主导航六页。
+另有 **Privacy Policy** 和 **Terms of Use** 两个法律/信任页面，从 Footer 的 Company 栏进入，也可直接打开 `privacy.html` / `terms.html`。它们不计入主导航八页。
 
 ## SEO 与分享优化（本轮新增）
 
