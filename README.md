@@ -98,3 +98,10 @@ Alectra.com/
 ```
 
 之前的单文件版本 `Alectra.com.html` 是历史单页文件；新版以本目录为准。
+
+## Industry card photos from the supplied asset library
+
+These replace the previous Automotive and Medical icon placeholders and use the user's own supplied material pack (no external stock photos).
+
+- Automotive — `assets/img/industries/automotive-control-board.webp`, cropped/resized/WebP-encoded from `深信大-素材包-20261222/06-更多产品实拍/新版网页_PCBA_DSC06332.webp`. A representative control-board assembly; the source pack does not confirm its exact end-industry.
+- Medical — `assets/img/industries/medical-display-board.webp`, cropped/resized/WebP-encoded from `深信大-素材包-20261222/06-更多产品实拍/新版网页_原图_DSC00188.webp`. A representative LCD display/control board; the source pack does not confirm its exact end-industry.
