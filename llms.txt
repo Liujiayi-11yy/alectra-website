@@ -12,6 +12,11 @@
 - [Shipping & Delivery](https://liujiayi-11yy.github.io/alectra-website/shipping.html): packaging, lead time, freight and trade terms, and tracking — final details subject to quotation.
 - [Get a Quote](https://liujiayi-11yy.github.io/alectra-website/quote.html): RFQ form for quantity, layers, dimensions, thickness, surface finish, lead time, Gerber availability and contact email.
 
+## Industries
+- [Industries We Serve](https://liujiayi-11yy.github.io/alectra-website/industries.html): six industries and how Alectra.com supports each.
+- [Industrial Control PCB](https://liujiayi-11yy.github.io/alectra-website/industrial-control.html): boards for automation, drives and gateways; what matters and how we build them.
+- [Telecom & IoT PCB](https://liujiayi-11yy.github.io/alectra-website/telecom-iot.html): cellular, GPS, antenna-array, router and sensor boards; RF and mixed-signal priorities.
+
 ## Capability themes
 - PCB fabrication: 2–32 layers, HDI and laser microvias, heavy copper, rigid-flex, metal-core and PTFE laminates.
 - SMT assembly: 9 SMT lines and 4 DIP lines, 01005 and 0201 components, BGA/QFP/QFN/micro-BGA/PoP, 3D SPI and 100% AOI.
