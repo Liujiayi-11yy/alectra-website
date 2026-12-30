@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#071923">
+  <title>PCB Stackup for Harsh Environments | Alectra.com</title>
+  <meta name="description" content="A practical guide to PCB stackup selection for industrial, automotive and medical electronics: laminate choice, return paths, copper balance and reliability.">
+  <link rel="canonical" href="https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html">
+  <meta property="og:title" content="PCB Stackup for Harsh Environments | Alectra.com">
+  <meta property="og:description" content="A practical guide to PCB stackup selection for industrial, automotive and medical electronics: laminate choice, return paths, copper balance and reliability.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/alectra-mark.svg">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261230-resources">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Alectra.com Engineering Desk">
+  <meta property="og:site_name" content="Alectra.com">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://liujiayi-11yy.github.io/alectra-website/assets/img/og/blog-stackup.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alectra.com article — Designing a PCB stackup for harsh environments">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PCB Stackup for Harsh Environments | Alectra.com">
+  <meta name="twitter:description" content="A practical guide to PCB stackup selection for industrial, automotive and medical electronics: laminate choice, return paths, copper balance and reliability.">
+  <meta name="twitter:image" content="https://liujiayi-11yy.github.io/alectra-website/assets/img/og/blog-stackup.jpg">
+  <meta name="twitter:image:alt" content="Alectra.com article — Designing a PCB stackup for harsh environments">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <link rel="preload" href="assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization",
+      "name": "Alectra.com",
+      "url": "https://liujiayi-11yy.github.io/alectra-website/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://liujiayi-11yy.github.io/alectra-website/assets/img/alectra-mark.svg"
+      },
+      "email": "2280910143@qq.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Shenzhen",
+        "addressRegion": "Guangdong",
+        "addressCountry": "CN"
+      },
+      "sameAs": [
+        "https://github.com/Liujiayi-11yy/alectra-website"
+      ],
+      "description": "PCB fabrication, SMT assembly, testing and turnkey electronics manufacturing from Shenzhen."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/#website",
+      "url": "https://liujiayi-11yy.github.io/alectra-website/",
+      "name": "Alectra.com",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html#webpage",
+      "url": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html",
+      "name": "PCB Stackup for Harsh Environments | Alectra.com",
+      "description": "A practical guide to PCB stackup selection for industrial, automotive and medical electronics: laminate choice, return paths, copper balance and reliability.",
+      "isPartOf": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#website"
+      },
+      "about": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization"
+      },
+      "publisher": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-12-30",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://liujiayi-11yy.github.io/alectra-website/assets/img/og/blog-stackup.jpg"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html#article",
+      "headline": "Designing a PCB Stackup for Harsh Environments",
+      "description": "A practical guide to PCB stackup selection for industrial, automotive and medical electronics: laminate choice, return paths, copper balance and reliability.",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "isPartOf": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html#webpage"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Alectra.com Engineering Desk",
+        "url": "https://liujiayi-11yy.github.io/alectra-website/about.html"
+      },
+      "publisher": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://liujiayi-11yy.github.io/alectra-website/assets/img/og/blog-stackup.jpg"
+      },
+      "articleSection": "Stackup & reliability",
+      "keywords": "PCB stackup, harsh environments, high-Tg FR-4, polyimide, metal-core, PTFE, controlled impedance, thermal vias, industrial PCB, automotive PCB, medical PCB",
+      "wordCount": 1925,
+      "timeRequired": "PT10M",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://liujiayi-11yy.github.io/alectra-website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://liujiayi-11yy.github.io/alectra-website/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Designing a PCB Stackup for Harsh Environments",
+          "item": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Alectra.com — home">
+        <img class="brand-mark" src="assets/img/alectra-mark.svg" alt="" width="36" height="36">
+        <span class="brand-word">Alectra<span>.com</span></span>
+      </a>
+
+                        <nav class="nav-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="./">Home</a>
+        <a class="nav-link" href="products.html">Products</a>
+        <a class="nav-link" href="industries.html">Industries</a>
+        <a class="nav-link" href="selection-guide.html">Guides</a>
+        <a class="nav-link" href="blog.html" aria-current="page">Blog</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="nav-link" href="how-it-works.html">How It Works</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <a class="nav-link" href="shipping.html">Shipping</a>
+        <a class="nav-link" href="quote.html">Quote</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta" href="quote.html#quote-request">
+          Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE MENU ================= -->
+  <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-heading">
+    <div class="wrap mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <a class="brand" href="./" aria-label="Alectra.com — home">
+          <img class="brand-mark" src="assets/img/alectra-mark.svg" alt="" width="36" height="36">
+          <span class="brand-word">Alectra<span>.com</span></span>
+        </a>
+        <button class="menu-close" id="menu-close" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <h2 class="visually-hidden" id="mobile-menu-heading">Site menu</h2>
+      <p class="mobile-menu-kicker" aria-hidden="true">NAVIGATION / ALECTRA.COM</p>
+                        <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="./"><span class="mobile-nav-num">01</span>Home<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="products.html"><span class="mobile-nav-num">02</span>Products<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="industries.html"><span class="mobile-nav-num">03</span>Industries<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="selection-guide.html"><span class="mobile-nav-num">04</span>Guides<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="blog.html" aria-current="page"><span class="mobile-nav-num">05</span>Blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="about.html"><span class="mobile-nav-num">06</span>About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="contact.html"><span class="mobile-nav-num">07</span>Contact<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="how-it-works.html"><span class="mobile-nav-num">08</span>How It Works<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="faq.html"><span class="mobile-nav-num">09</span>FAQ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="shipping.html"><span class="mobile-nav-num">10</span>Shipping &amp; Delivery<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="quote.html"><span class="mobile-nav-num">11</span>Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <a class="btn btn-primary" href="quote.html#quote-request">
+          Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="mobile-menu-mail" href="mailto:2280910143@qq.com">2280910143@qq.com</a>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <article class="article-entry">
+      <header class="page-hero article-hero" id="top" aria-labelledby="article-title">
+        <div class="wrap page-hero-grid">
+          <div class="page-hero-copy">
+            <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><a href="blog.html">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Stackup guide</span></nav>
+            <p class="kicker article-hero-kicker"><span class="kicker-dot"></span>ENGINEERING JOURNAL / Stackup &amp; reliability</p>
+            <h1 id="article-title">Designing a PCB Stackup for <span class="accent">Harsh Environments</span></h1>
+            <p class="page-hero-lead">Industrial, automotive and medical products rarely face one stress at a time. A stackup that lasts begins with an operating envelope, continuous return paths and a construction that can be built repeatably.</p>
+            <p class="article-byline"><span class="article-byline-author">By Alectra.com Engineering Desk</span><span aria-hidden="true">•</span><time datetime="2026-12-30">December 30, 2026</time><span aria-hidden="true">•</span><span>10 min read</span></p>
+          </div>
+          <div class="page-hero-visual">
+            <figure class="article-hero-media">
+              <img src="assets/img/fab-stack.webp" width="801" height="565" alt="A stack of multilayer green printed circuit boards with gold-plated pads" decoding="async">
+              <figcaption><span>STACKUP / A SYSTEM, NOT A LAYER COUNT</span><strong>Material, copper, vias and finish work as one construction.</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+      </header>
+
+      <section class="section article-section" aria-labelledby="article-title">
+        <div class="wrap article-layout">
+          <aside class="article-aside">
+            <nav class="article-toc" aria-label="On this page">
+              <span class="article-toc-label">ON THIS PAGE</span>
+          <a href="#environment-first">Start with the environment</a>
+          <a href="#laminate-families">Laminate families</a>
+          <a href="#stackup-architecture">Stackup architecture</a>
+          <a href="#copper-heat-vias">Copper, heat and vias</a>
+          <a href="#protection-qualification">Protection & qualification</a>
+          <a href="#release-checklist">Release checklist</a>
+          <a href="#faq">FAQ</a>
+            </nav>
+            <div class="article-aside-note">
+              <strong>Have a live program?</strong>
+              <p>Bring your stackup, finish and test questions into the RFQ conversation.</p>
+              <a href="quote.html#quote-request">Talk to our team →</a>
+            </div>
+          </aside>
+          <div class="article-body">
+
+<p class="article-lead">“Harsh environment” is a useful shorthand and a dangerous design brief. An industrial drive, an automotive control module and a patient monitor may all be called harsh, yet the mix of heat, vibration, thermal cycling, contamination and service life is different in each. A durable stackup begins by turning those words into conditions.</p>
+
+<h2 id="environment-first">Start with the environment, not the layer count</h2>
+<p>A stackup is a response to stress. Before choosing a laminate or counting layers, write down what the product will experience in service and during assembly. The highest ambient temperature is only the beginning: a board may also see local hot spots, repeated thermal cycles, mechanical shock, sustained vibration, humidity, cleaning chemistry or a requirement to remain serviceable for a decade.</p>
+<p>Those conditions interact. High current raises local temperature; temperature swings stress plated holes and solder joints; vibration loads connectors and large components; and every extra interface adds another place where moisture or contamination can collect. Treating each item as an isolated checkbox leaves the interactions unmanaged.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <caption>The operating envelope: what to quantify</caption>
+    <thead>
+      <tr>
+        <th scope="col">Stress</th>
+        <th scope="col">What to quantify</th>
+        <th scope="col">Stackup and build response</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Heat and cycling</td>
+        <td>Maximum ambient, local hot spots, ramp rate and expected cycle count.</td>
+        <td>Thermally appropriate laminate, balanced copper, thermal vias and a compatible finish.</td>
+      </tr>
+      <tr>
+        <td>Mechanical load</td>
+        <td>Vibration, shock, board flex, mounting points and connector forces.</td>
+        <td>Appropriate board thickness and support, symmetrical buildup, strain relief and careful rigid-flex transitions.</td>
+      </tr>
+      <tr>
+        <td>Moisture and contamination</td>
+        <td>Humidity, cleaning agents, flux residue, coating or potting.</td>
+        <td>Cleanable layout, validated coating compatibility and surfaces that suit the environment.</td>
+      </tr>
+      <tr>
+        <td>Electrical stress</td>
+        <td>Voltage, current, fast edges, isolation and impedance targets.</td>
+        <td>Continuous reference planes, adequate spacing, controlled impedance and heavy copper where the current demands it.</td>
+      </tr>
+      <tr>
+        <td>Service life</td>
+        <td>Target years, duty cycle, repair strategy and document needs.</td>
+        <td>Repeatable materials and process controls, traceability and a defined inspection plan.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="article-table-note">Use the table as a prompt set for the project brief. The exact requirements and applicable standards belong to your product and qualification plan.</p>
+
+<div class="article-callout">
+  <strong>DESIGN NOTE</strong>
+  <p>The same phrase “harsh environment” should lead to different stackups in a motor drive, an ADAS module and a patient monitor. Define the dominant stress for each product before borrowing a stackup from a different program.</p>
+</div>
+
+<h2 id="laminate-families">Match the laminate family to the dominant stress</h2>
+<p>FR-4 is the workhorse for digital, control and consumer electronics because it is well understood, broadly available and compatible with standard assembly. For more demanding programs, the question is not whether FR-4 is “good enough” in the abstract, but which property is limiting the design.</p>
+<ul class="article-list">
+  <li><strong>Standard FR-4:</strong> a practical default for many digital and industrial designs where the thermal and mechanical envelope is moderate.</li>
+  <li><strong>High-Tg FR-4:</strong> adds thermal headroom for lead-free assembly and thermal cycling. It is a useful upgrade when the limiting factor is heat, not signal performance.</li>
+  <li><strong>Polyimide and polyimide-based rigid-flex:</strong> support flexible and rigid-flex constructions where the board must fold, move or tolerate higher temperatures.</li>
+  <li><strong>Metal-core laminates:</strong> provide a path for moving heat away from power-dense LED, motor-drive and power-conversion layouts.</li>
+  <li><strong>PTFE and high-frequency laminates:</strong> are selected for low-loss RF and antenna work where dielectric behavior is part of the electrical design.</li>
+</ul>
+<p>Within each family, confirm the details that the product actually depends on: glass transition temperature, thermal decomposition behavior, dielectric constant and loss where signal performance matters, thickness availability, and compatibility with your assembly and cleaning processes. A more exotic material is not automatically more reliable. Every additional step should solve a defined problem.</p>
+<div class="article-callout article-callout--warm">
+  <strong>A USEFUL RULE</strong>
+  <p>Choose the least exotic material that satisfies the operating envelope. If a premium laminate is doing work that copper geometry, stackup symmetry or a thermal via array could do at lower cost, the design may be asking the wrong component to solve the problem.</p>
+</div>
+
+<h2 id="stackup-architecture">Build the stackup around return paths</h2>
+<p>Signals return to their source through the path of least impedance, not necessarily through the trace you intended. At high frequency, the return current wants to travel directly beneath the signal. If that path is interrupted by a plane split, a poorly placed connector or a long via stub, loop area grows, crosstalk rises and emissions become harder to control.</p>
+<p>Give every fast signal a continuous reference plane. Keep high-speed traces over solid copper and avoid crossing splits beneath them. Where a layer transition is unavoidable, provide a nearby return path and plan the via field deliberately. Controlled-impedance lines should be defined by conductor width, dielectric thickness, the adjacent reference plane and the material's dielectric properties — all of which belong on the fabrication drawing and should be verified on the finished board where specified.</p>
+
+<h3>A practical 4-layer starting point</h3>
+<p>For a typical control or mixed-signal board, a conventional starting architecture is: <strong>L1</strong> components and controlled-impedance signals; <strong>L2</strong> a continuous ground plane; <strong>L3</strong> power and slower routing; and <strong>L4</strong> components and signals. This is a starting point, not a universal answer. Higher layer counts should pair each high-speed layer with an adjacent reference plane, and the buildup should remain as symmetrical as the design allows.</p>
+<div class="article-callout">
+  <strong>WHAT BELONGS ON THE STACKUP DRAWING</strong>
+  <p>Layer order and function; core and prepreg material; copper weights; dielectric thicknesses; controlled-impedance targets and tolerances; through, blind and buried via spans; via fill requirements; board thickness; surface finish; and any selective finish zones. A stackup that cannot be read by the fabricator is not yet a specification.</p>
+</div>
+
+<h2 id="copper-heat-vias">Copper, heat and vias are one thermal system</h2>
+<p>Copper weight is both a conductor and a heat spreader. Heavy copper can carry high current and spread heat, but it also changes etch behavior, minimum spacing and the thermal mass presented to reflow and soldering. Alectra.com builds from 1oz to 12oz copper and supports heavy-copper designs; bring high-current requirements into the stackup review rather than adding copper at the last minute.</p>
+<p><strong>Copper balance matters.</strong> Uneven copper distribution across the stack can contribute to bow and twist during lamination and reflow. Keep opposing copper areas reasonably balanced, and use through-hole vias or stitching where appropriate to connect planes and spread heat. Under power-dense packages, a thermal via array connects the component pad to internal or opposite-side copper. The via drill, plating and fill or plugging method should be chosen for the thermal and assembly requirement, not assumed from a previous board.</p>
+<p>HDI is a powerful option when fine-pitch escape or dense pin fields dominate. Laser microvias down to 0.1 mm and sequential buildup can make a compact design routable, but HDI should be a response to routing density and pad pitch — not a default. Confirm the via structure, resin system and fabrication sequence with your manufacturer before layout hardens.</p>
+<div class="article-callout">
+  <strong>IMPEDANCE VERIFICATION</strong>
+  <p>If an impedance target matters to the product, put the target, tolerance and reference layers on the drawing. Alectra.com supports controlled impedance to ±5% with TDR verification. That verification is meaningful only when the target and stackup are defined before production.</p>
+</div>
+
+<h2 id="protection-qualification">Protect the board, then prove the protection</h2>
+<p>Moisture, ionic contamination and flux residue can undermine a board that passed every electrical test at the factory. Cleaning, conformal coating and potting are options, but they work as a system with the layout, finish, solder mask and enclosure. Define masking and keep-out areas around connectors, test points, contact surfaces, open vias and anything that must dissipate heat. Confirm that the cleaning chemistry and coating are compatible with the chosen finish and that the assembly process can achieve the required cleanliness.</p>
+<p>Qualification planning belongs in the same conversation. The evidence a program needs — from inspection data to material declarations — should be agreed before the first build, because collecting it later can be expensive or impossible. The following lens is a starting point for the project brief, not a substitute for your own regulatory assessment.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <caption>Industry lens: what to discuss early</caption>
+    <thead>
+      <tr>
+        <th scope="col">Program</th>
+        <th scope="col">Stackup emphasis</th>
+        <th scope="col">Evidence to agree</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Industrial control</td>
+        <td>Continuous duty, thermal endurance, vibration and long service life.</td>
+        <td>Material and finish choices, test coverage, serialization, test reports and CoCs.</td>
+      </tr>
+      <tr>
+        <td>Automotive</td>
+        <td>Thermal cycling, vibration and repeatable production for a demanding lifecycle.</td>
+        <td>Automotive-grade processes, PPAP and IMDS documentation, lot traceability and defined inspection.</td>
+      </tr>
+      <tr>
+        <td>Medical</td>
+        <td>High-reliability electronics, diagnostic and monitoring applications, cleanliness and traceability.</td>
+        <td>ISO 13485 qualified processes where applicable, serialization, lot traceability, test records and material declarations.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="article-table-note">Alectra.com works within automotive and medical quality expectations where the program requires them. Confirm exact certification scope, documentation and acceptance criteria during quotation.</p>
+
+<h2 id="release-checklist">A release checklist for the stackup</h2>
+<ol class="article-steps">
+  <li><strong>Write the operating envelope.</strong> Record ambient and local temperatures, cycling, vibration or shock, humidity, contaminants, service life and any cleaning or coating process.</li>
+  <li><strong>Choose the laminate for the dominant stress.</strong> Start with standard FR-4 or high-Tg FR-4 where they fit; move to polyimide, metal-core or PTFE only for a defined electrical, thermal or mechanical reason.</li>
+  <li><strong>Draw a symmetrical stackup.</strong> Assign each layer a function and pair high-speed routing with continuous reference planes. Document materials, dielectric thicknesses and via spans.</li>
+  <li><strong>Match copper and thermal vias to the current.</strong> Check trace widths, copper weight, via capacity and heat paths together. Do not treat heavy copper as a cosmetic upgrade.</li>
+  <li><strong>Design protection and test access in.</strong> Include coating keep-outs, cleaning needs, test points, fixture access and the electrical tests that will prove the assembly.</li>
+  <li><strong>State the evidence you expect.</strong> Agree the required inspection records, test reports, serialization, traceability, material declarations, PPAP/IMDS or other qualification documents before production.</li>
+</ol>
+
+<h2 id="faq">Questions that come up before release</h2>
+<div class="article-faq">
+  <details>
+    <summary>Does a harsh environment always require polyimide?</summary>
+    <p>No. Many industrial and automotive designs are well served by a high-Tg FR-4 construction. Polyimide is valuable for flexible or rigid-flex regions and for certain high-temperature needs, but it should be tied to a real requirement. Start with the thermal, mechanical and electrical limits, then choose the laminate family.</p>
+  </details>
+  <details>
+    <summary>Is a 4-layer board enough for industrial control?</summary>
+    <p>Often it is. A 4-layer board with a continuous ground plane, sensible copper distribution and good connector placement can be highly reliable. Add layers, HDI or heavy copper when routing density, isolation, impedance or current genuinely require them. More layers do not compensate for poor return paths or thermal design.</p>
+  </details>
+  <details>
+    <summary>Why is stackup symmetry important?</summary>
+    <p>Balanced copper and dielectric distribution across the stack helps reduce bow and twist during lamination and thermal processing. Symmetry also makes the electrical environment more predictable. If the design demands an asymmetric stack, review the consequences with your fabricator rather than assuming it will cause no problems.</p>
+  </details>
+  <details>
+    <summary>How should I specify controlled impedance?</summary>
+    <p>Provide the target impedance, tolerance, reference layers and relevant line geometry in the stackup. Alectra.com supports controlled impedance to ±5% with TDR verification; the target must be defined against an agreed stackup before production. Keep the drawing and the fab notes internally consistent.</p>
+  </details>
+  <details>
+    <summary>Can conformal coating make up for a weak stackup?</summary>
+    <p>No. Coating can help protect surfaces from moisture and contamination, but it does not fix a poor thermal path, insufficient copper, an interrupted return plane or unreliable via design. Treat cleaning, coating and potting as part of the reliability plan, not as an alternative to sound construction.</p>
+  </details>
+</div>
+
+<h2 id="bottom-line">The bottom line</h2>
+<div class="article-bottomline">
+  <span>TAKEAWAY</span>
+  <h3>Design for the stress you can name — then verify the proof.</h3>
+  <p>Harsh-environment reliability comes from a stackup that answers the actual operating envelope: the right material for the dominant stress, continuous reference planes, balanced copper, sensible thermal paths and a protection plan. Agree the test and documentation evidence before release so the finished board can demonstrate that the decisions were made real. For the wider decision path, see the <a href="selection-guide.html#stackup">stackup and via section of our PCB Selection Guide</a>.</p>
+</div>
+<p class="article-endnote">This article is a general engineering guide. Final material, stackup and qualification choices should account for your specific assembly process, product environment, applicable standards and qualification requirements.</p>
+
+        <div class="article-next" data-reveal>
+          <div><span>Previously in the journal</span><strong>How to Choose a PCB Surface Finish</strong></div>
+          <a href="blog-pcb-surface-finish-selection.html">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band" aria-labelledby="article-cta-title">
+        <div class="wrap">
+          <div class="cta-band-inner" data-reveal>
+            <div class="cta-band-copy">
+              <span class="kicker">ENGINEERING JOURNAL / NEXT STEP</span>
+              <h2 id="article-cta-title">Turn the guidance into <span class="accent-warm">a build plan.</span></h2>
+            </div>
+            <div class="cta-band-side">
+              <p>Share the stackup, finish, test requirements and target volume. We'll review the package and help scope the right next step.</p>
+              <div class="cta-band-actions">
+                <a class="btn btn-primary" href="quote.html#quote-request">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <a class="text-link" href="selection-guide.html">Open the selection guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="./" aria-label="Alectra.com — home">
+            <img class="brand-mark" src="assets/img/alectra-mark.svg" alt="" width="36" height="36">
+            <span class="brand-word">Alectra<span>.com</span></span>
+          </a>
+          <p>Reliability, engineered into every layer. PCB fabrication, PCBA and turnkey electronics manufacturing from Shenzhen to the world.</p>
+          <p class="footer-loc">22.54° N / 114.06° E — SHENZHEN, CHINA</p>
+        </div>
+        <nav class="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="./">Home</a>
+          <a href="products.html">Products</a>
+          <a href="industries.html">Industries</a>
+          <a href="selection-guide.html">Selection guide</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="faq.html">FAQ</a>
+          <a href="shipping.html">Shipping &amp; Delivery</a>
+          <a href="quote.html">Get a Quote</a>
+        </nav>
+        <nav class="footer-col" aria-label="Capabilities">
+          <h3>Capabilities</h3>
+          <a href="products.html#fabrication">PCB fabrication</a>
+          <a href="products.html#assembly">SMT assembly</a>
+          <a href="products.html#testing">Testing &amp; inspection</a>
+          <a href="products.html#turnkey">Turnkey &amp; box build</a>
+          <a href="products.html#materials">Materials &amp; finishes</a>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h3>Company</h3>
+          <a href="about.html#story">Our story</a>
+          <a href="about.html#values">Values</a>
+          <a href="about.html#quality">Quality</a>
+          <a href="about.html#process">Process</a>
+          <a href="about.html#factory">Inside the factory</a>
+          <a href="about.html#certifications">Certifications</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of use</a>
+        </nav>
+        <div class="footer-col">
+          <h3>Start a conversation</h3>
+          <a class="footer-mail" href="mailto:2280910143@qq.com">2280910143@qq.com</a>
+          <a href="quote.html">Request a quote</a>
+          <span>Shenzhen, China</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Alectra.com. All rights reserved.</span>
+        <span class="footer-mid">PCB FABRICATION · SMT ASSEMBLY · TURNKEY MANUFACTURING</span>
+        <a class="back-to-top" href="#top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

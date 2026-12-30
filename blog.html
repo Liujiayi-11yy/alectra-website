@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#071923">
+  <title>PCB Engineering Blog | Alectra.com</title>
+  <meta name="description" content="Practical PCB articles on surface finishes, stackups, materials, manufacturability and reliability for industrial, automotive and medical electronics.">
+  <link rel="canonical" href="https://liujiayi-11yy.github.io/alectra-website/blog.html">
+  <meta property="og:title" content="PCB Engineering Blog | Alectra.com">
+  <meta property="og:description" content="Practical PCB articles on surface finishes, stackups, materials, manufacturability and reliability for industrial, automotive and medical electronics.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://liujiayi-11yy.github.io/alectra-website/blog.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/alectra-mark.svg">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261230-resources">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Alectra.com">
+  <meta property="og:site_name" content="Alectra.com">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://liujiayi-11yy.github.io/alectra-website/assets/img/og/blog.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alectra.com Engineering Blog — two in-depth PCB articles on surface finishes and stackups">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PCB Engineering Blog | Alectra.com">
+  <meta name="twitter:description" content="Practical PCB articles on surface finishes, stackups, materials, manufacturability and reliability for industrial, automotive and medical electronics.">
+  <meta name="twitter:image" content="https://liujiayi-11yy.github.io/alectra-website/assets/img/og/blog.jpg">
+  <meta name="twitter:image:alt" content="Alectra.com Engineering Blog — two in-depth PCB articles on surface finishes and stackups">
+  <link rel="preload" href="assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization",
+      "name": "Alectra.com",
+      "url": "https://liujiayi-11yy.github.io/alectra-website/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://liujiayi-11yy.github.io/alectra-website/assets/img/alectra-mark.svg"
+      },
+      "email": "2280910143@qq.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Shenzhen",
+        "addressRegion": "Guangdong",
+        "addressCountry": "CN"
+      },
+      "sameAs": [
+        "https://github.com/Liujiayi-11yy/alectra-website"
+      ],
+      "description": "PCB fabrication, SMT assembly, testing and turnkey electronics manufacturing from Shenzhen."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/#website",
+      "url": "https://liujiayi-11yy.github.io/alectra-website/",
+      "name": "Alectra.com",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/blog.html#webpage",
+      "url": "https://liujiayi-11yy.github.io/alectra-website/blog.html",
+      "name": "PCB Engineering Blog | Alectra.com",
+      "description": "Practical PCB articles on surface finishes, stackups, materials, manufacturability and reliability for industrial, automotive and medical electronics.",
+      "isPartOf": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#website"
+      },
+      "about": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization"
+      },
+      "publisher": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-12-30",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://liujiayi-11yy.github.io/alectra-website/assets/img/og/blog.jpg"
+      },
+      "blogPost": [
+        {
+          "@id": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html#article"
+        },
+        {
+          "@id": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-surface-finish-selection.html#article"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html#article",
+      "url": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html",
+      "headline": "Designing a PCB Stackup for Harsh Environments",
+      "description": "A practical guide to PCB stackup selection for industrial, automotive and medical electronics: laminate choice, return paths, copper balance and reliability.",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://liujiayi-11yy.github.io/alectra-website/assets/img/og/blog-stackup.jpg"
+      },
+      "articleSection": "Stackup & reliability",
+      "author": {
+        "@type": "Organization",
+        "name": "Alectra.com Engineering Desk",
+        "url": "https://liujiayi-11yy.github.io/alectra-website/about.html"
+      },
+      "publisher": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/blog.html#webpage"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-surface-finish-selection.html#article",
+      "url": "https://liujiayi-11yy.github.io/alectra-website/blog-pcb-surface-finish-selection.html",
+      "headline": "ENIG, HASL, OSP or Immersion Silver? A PCB Finish Selection Guide",
+      "description": "Compare ENIG, lead-free HASL, OSP, immersion silver, immersion tin and gold finishes for flat pads, solderability, wear and shelf life.",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://liujiayi-11yy.github.io/alectra-website/assets/img/og/blog-surface-finish.jpg"
+      },
+      "articleSection": "Materials & finishes",
+      "author": {
+        "@type": "Organization",
+        "name": "Alectra.com Engineering Desk",
+        "url": "https://liujiayi-11yy.github.io/alectra-website/about.html"
+      },
+      "publisher": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://liujiayi-11yy.github.io/alectra-website/blog.html#webpage"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://liujiayi-11yy.github.io/alectra-website/blog.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://liujiayi-11yy.github.io/alectra-website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://liujiayi-11yy.github.io/alectra-website/blog.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Alectra.com — home">
+        <img class="brand-mark" src="assets/img/alectra-mark.svg" alt="" width="36" height="36">
+        <span class="brand-word">Alectra<span>.com</span></span>
+      </a>
+
+                        <nav class="nav-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="./">Home</a>
+        <a class="nav-link" href="products.html">Products</a>
+        <a class="nav-link" href="industries.html">Industries</a>
+        <a class="nav-link" href="selection-guide.html">Guides</a>
+        <a class="nav-link" href="blog.html" aria-current="page">Blog</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="nav-link" href="how-it-works.html">How It Works</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <a class="nav-link" href="shipping.html">Shipping</a>
+        <a class="nav-link" href="quote.html">Quote</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta" href="quote.html#quote-request">
+          Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE MENU ================= -->
+  <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-heading">
+    <div class="wrap mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <a class="brand" href="./" aria-label="Alectra.com — home">
+          <img class="brand-mark" src="assets/img/alectra-mark.svg" alt="" width="36" height="36">
+          <span class="brand-word">Alectra<span>.com</span></span>
+        </a>
+        <button class="menu-close" id="menu-close" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <h2 class="visually-hidden" id="mobile-menu-heading">Site menu</h2>
+      <p class="mobile-menu-kicker" aria-hidden="true">NAVIGATION / ALECTRA.COM</p>
+                        <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="./"><span class="mobile-nav-num">01</span>Home<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="products.html"><span class="mobile-nav-num">02</span>Products<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="industries.html"><span class="mobile-nav-num">03</span>Industries<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="selection-guide.html"><span class="mobile-nav-num">04</span>Guides<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="blog.html" aria-current="page"><span class="mobile-nav-num">05</span>Blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="about.html"><span class="mobile-nav-num">06</span>About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="contact.html"><span class="mobile-nav-num">07</span>Contact<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="how-it-works.html"><span class="mobile-nav-num">08</span>How It Works<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="faq.html"><span class="mobile-nav-num">09</span>FAQ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="shipping.html"><span class="mobile-nav-num">10</span>Shipping &amp; Delivery<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+        <a href="quote.html"><span class="mobile-nav-num">11</span>Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <a class="btn btn-primary" href="quote.html#quote-request">
+          Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="mobile-menu-mail" href="mailto:2280910143@qq.com">2280910143@qq.com</a>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <section class="page-hero blog-hero" id="top" aria-labelledby="blog-title">
+      <div class="wrap page-hero-grid">
+        <div class="page-hero-copy">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
+          <p class="kicker"><span class="kicker-dot"></span>RESOURCES / ENGINEERING JOURNAL</p>
+          <h1 id="blog-title">PCB Engineering <span class="accent">Blog</span></h1>
+          <p class="page-hero-lead">Practical notes on designing, specifying and building circuit boards — from stackup and surface finishes to test evidence and traceability.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#latest">Read the latest articles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            <a class="btn btn-ghost" href="selection-guide.html">Browse the Selection Guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+          </div>
+        </div>
+        <div class="page-hero-visual">
+          <a class="blog-hero-feature" href="blog-pcb-stackup-harsh-environments.html" aria-label="Read the latest article: Designing a PCB Stackup for Harsh Environments">
+            <img src="assets/img/fab-stack.webp" width="801" height="565" alt="A stack of multilayer green printed circuit boards with gold-plated pads" decoding="async">
+            <span class="blog-hero-feature-copy">
+              <span class="blog-hero-feature-kicker">FEATURED / LATEST ARTICLE</span>
+              <span class="blog-hero-feature-title">Designing a PCB Stackup for Harsh Environments</span>
+              <span class="blog-hero-feature-meta"><time datetime="2026-12-30">December 30, 2026</time><span aria-hidden="true">•</span><span>10 min read</span></span>
+              <span class="blog-hero-feature-read">Read the article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-topics" aria-label="Blog topics">
+      <div class="wrap">
+        <span class="faq-topics-label">EXPLORE THE JOURNAL /</span>
+        <a class="faq-topic" href="#surface-finish"><span>01</span>Surface finishes</a>
+        <a class="faq-topic" href="#stackup-reliability"><span>02</span>Stackup &amp; reliability</a>
+        <a class="faq-topic" href="selection-guide.html"><span>03</span>Selection guide</a>
+      </div>
+    </section>
+
+    <section class="section journal-section" id="latest" aria-labelledby="journal-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <div class="section-code"><span>01</span><i></i><span>LATEST ARTICLES</span></div>
+          <div class="section-head-row">
+            <h2 id="journal-title">Fresh thinking for <span class="accent">better boards.</span></h2>
+            <div class="section-intro">
+              <p>Two complete field guides, written for the decisions that shape yield, reliability and cost. Each article is also available as a direct link for your engineering team.</p>
+              <a class="text-link" href="selection-guide.html">See the full selection guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+            </div>
+          </div>
+        </header>
+        <div class="journal-grid">
+          <article class="journal-card" id="stackup-reliability" data-reveal>
+            <a class="journal-card-link" href="blog-pcb-stackup-harsh-environments.html">
+              <figure class="journal-card-media">
+                <img src="assets/img/fab-stack.webp" width="801" height="565" alt="A stack of multilayer green printed circuit boards with gold-plated pads" loading="lazy" decoding="async">
+                <span class="journal-card-cat">Stackup &amp; reliability</span>
+                <span class="journal-card-badge">Latest</span>
+              </figure>
+              <div class="journal-card-body">
+                <p class="journal-meta"><time datetime="2026-12-30">December 30, 2026</time><span aria-hidden="true">•</span><span>10 min read</span></p>
+                <h3>Designing a PCB Stackup for Harsh Environments</h3>
+                <p>Industrial, automotive and medical products rarely face one stress at a time. A stackup that lasts begins with an operating envelope, continuous return paths and a construction that can be built repeatably.</p>
+                <ul class="journal-tags" aria-label="Topics"><li>Stackup</li><li>Reliability</li><li>Materials</li></ul>
+                <div class="journal-card-foot"><span>Read the article</span><span class="journal-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></span></div>
+              </div>
+            </a>
+          </article>
+          <article class="journal-card" id="surface-finish" data-reveal style="--delay:90ms">
+            <a class="journal-card-link" href="blog-pcb-surface-finish-selection.html">
+              <figure class="journal-card-media">
+                <img src="assets/img/hero-macro.webp" width="1200" height="800" alt="Macro photograph of gold solder pads and fine traces on a printed circuit board" loading="lazy" decoding="async">
+                <span class="journal-card-cat">Materials &amp; finishes</span>
+                
+              </figure>
+              <div class="journal-card-body">
+                <p class="journal-meta"><time datetime="2026-12-15">December 15, 2026</time><span aria-hidden="true">•</span><span>8 min read</span></p>
+                <h3>ENIG, HASL, OSP or Immersion Silver? A PCB Finish Selection Guide</h3>
+                <p>Flat pads, long shelf life and fine-pitch assembly point to ENIG — until wear, wire bonding or cost changes the brief. A practical comparison of six finishes, and the questions that lead to the right choice.</p>
+                <ul class="journal-tags" aria-label="Topics"><li>Surface finishes</li><li>Design for manufacturing</li><li>Materials</li></ul>
+                <div class="journal-card-foot"><span>Read the article</span><span class="journal-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></span></div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blog-principles" id="approach" aria-labelledby="principles-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <div class="section-code"><span>02</span><i></i><span>OUR EDITORIAL APPROACH</span></div>
+          <div class="section-head-row">
+            <h2 id="principles-title">Written for decisions <span class="accent">before production.</span></h2>
+            <div class="section-intro">
+              <p>We publish less often and go deeper. Every article is built around the questions a design or manufacturing team can act on: what has to be chosen, what changes if you choose differently, and what should be written on the drawing.</p>
+            </div>
+          </div>
+        </header>
+        <div class="blog-principle-grid">
+          <article class="blog-principle" data-reveal>
+            <span>01</span>
+            <h3>Decisions, not definitions</h3>
+            <p>Each article starts with a choice a real project has to make, then explains the trade-offs in plain language without turning every piece into a glossary entry.</p>
+          </article>
+          <article class="blog-principle" data-reveal style="--delay:90ms">
+            <span>02</span>
+            <h3>Grounded in production</h3>
+            <p>Recommendations come from the realities of fabrication, assembly and inspection — pad flatness, copper balance, thermal mass, test access and the records that prove the build.</p>
+          </article>
+          <article class="blog-principle" data-reveal style="--delay:180ms">
+            <span>03</span>
+            <h3>Ready for the RFQ</h3>
+            <p>Where it helps, the guidance turns into questions, drawing notes or checklist items so you can use it directly with your fabricator and assembly partner.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blog-guide-bridge" id="guide-bridge" aria-labelledby="blog-guide-title">
+      <div class="wrap">
+        <div class="blog-guide-panel" data-reveal>
+          <div>
+            <p class="kicker">FROM THE JOURNAL TO THE DRAWING BOARD</p>
+            <h2 id="blog-guide-title">Start with the decision. <span class="accent">Then read the detail.</span></h2>
+            <p>The PCB Selection Guide turns the themes in these articles into one path: requirement, stackup, materials, finish, assembly, test and a quotation-ready RFQ package.</p>
+            <a class="btn btn-primary" href="selection-guide.html">Open the Selection Guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+          </div>
+          <div class="guide-package-card">
+            <span>INSIDE THE GUIDE</span>
+            <h3>Six choices, one path.</h3>
+            <ul class="guide-checks">
+              <li>Requirements you can measure and verify</li>
+              <li>Stackup and return-path choices</li>
+              <li>Materials, copper weight and finishes</li>
+              <li>Assembly, inspection and RFQ evidence</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="blog-cta-title">
+      <div class="wrap">
+        <div class="cta-band-inner" data-reveal>
+          <div class="cta-band-copy">
+            <span class="kicker">NEXT STEP / GET A QUOTE</span>
+            <h2 id="blog-cta-title">Have a design ready to <span class="accent-warm">turn into a build plan?</span></h2>
+          </div>
+          <div class="cta-band-side">
+            <p>Share the stackup, finish, test requirements and target volume. We'll review the package and help scope the next step.</p>
+            <div class="cta-band-actions">
+              <a class="btn btn-primary" href="quote.html#quote-request">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              <a class="text-link" href="contact.html">Talk to our team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="./" aria-label="Alectra.com — home">
+            <img class="brand-mark" src="assets/img/alectra-mark.svg" alt="" width="36" height="36">
+            <span class="brand-word">Alectra<span>.com</span></span>
+          </a>
+          <p>Reliability, engineered into every layer. PCB fabrication, PCBA and turnkey electronics manufacturing from Shenzhen to the world.</p>
+          <p class="footer-loc">22.54° N / 114.06° E — SHENZHEN, CHINA</p>
+        </div>
+        <nav class="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="./">Home</a>
+          <a href="products.html">Products</a>
+          <a href="industries.html">Industries</a>
+          <a href="selection-guide.html">Selection guide</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="faq.html">FAQ</a>
+          <a href="shipping.html">Shipping &amp; Delivery</a>
+          <a href="quote.html">Get a Quote</a>
+        </nav>
+        <nav class="footer-col" aria-label="Capabilities">
+          <h3>Capabilities</h3>
+          <a href="products.html#fabrication">PCB fabrication</a>
+          <a href="products.html#assembly">SMT assembly</a>
+          <a href="products.html#testing">Testing &amp; inspection</a>
+          <a href="products.html#turnkey">Turnkey &amp; box build</a>
+          <a href="products.html#materials">Materials &amp; finishes</a>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h3>Company</h3>
+          <a href="about.html#story">Our story</a>
+          <a href="about.html#values">Values</a>
+          <a href="about.html#quality">Quality</a>
+          <a href="about.html#process">Process</a>
+          <a href="about.html#factory">Inside the factory</a>
+          <a href="about.html#certifications">Certifications</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of use</a>
+        </nav>
+        <div class="footer-col">
+          <h3>Start a conversation</h3>
+          <a class="footer-mail" href="mailto:2280910143@qq.com">2280910143@qq.com</a>
+          <a href="quote.html">Request a quote</a>
+          <span>Shenzhen, China</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Alectra.com. All rights reserved.</span>
+        <span class="footer-mid">PCB FABRICATION · SMT ASSEMBLY · TURNKEY MANUFACTURING</span>
+        <a class="back-to-top" href="#top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

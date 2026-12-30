@@ -1,4 +1,4 @@
-# Alectra.com — 英文官网（九项主导航 + 行业子页版）
+# Alectra.com — 英文官网（十一项主导航 + 行业与资源页版）
 
 按选定的 **01 · 深蓝蓝图（Precision Blueprint）** 方向制作。全英文、全无衬线字体，纯 HTML / CSS / JS，无构建步骤。
 
@@ -8,7 +8,7 @@
 
 本轮新增内容总览：`previews/upgrade-highlights.png`
 
-## 网站页面（9 个主导航入口 + 2 个行业子页）
+## 网站页面（11 个主导航入口 + 2 个行业子页 + 2 篇博客文章）
 
 | 文件 | 导航名称 | 内容 |
 |---|---|---|
@@ -22,9 +22,13 @@
 | `industries.html` | Industries | **Industries We Serve 总页**：6 个行业卡片（行业名 + 一句话 + 配图或图标），链接到两个行业子页及行业报价入口 |
 | `industrial-control.html` | — | **Industrial Control PCB 子页**：行业用什么板、最在意什么、我们能做什么；底部 Get a Quote |
 | `telecom-iot.html` | — | **Telecom & IoT PCB 子页**：行业用什么板、最在意什么、我们能做什么；底部 Get a Quote |
+| `selection-guide.html` | Guides | **PCB Selection Guide 选型指南**：六项选择卡片 + 5 步选型路径 + 需求、层叠、材料、表面处理、组装、测试、RFQ 七大章节 + 对比表 + FAQ + 两篇推荐文章 |
+| `blog.html` | Blog | **PCB Engineering Blog 博客首页**：最新文章 Hero、两篇带日期/阅读时长的文章卡片、编辑原则、选型指南引导 |
+| `blog-pcb-surface-finish-selection.html` | — | 博客文章，**2026-12-15**：How to Choose a PCB Surface Finish（ENIG/HASL/OSP/浸银/浸锡/硬金软金对比） |
+| `blog-pcb-stackup-harsh-environments.html` | — | 博客文章，**2026-12-30**：Designing a PCB Stackup for Harsh Environments（材料、层叠、铜平衡、热过孔、行业验证） |
 | `quote.html` | Quote | Get a Quote：数量、层数、尺寸、板厚、表面处理、交期、Gerber 文件和邮箱的 RFQ 表单，接入与 Contact 相同的提交渠道 |
 
-九个主导航入口共用同一套 Header（桌面 + 手机菜单均 9 项）和五栏 Footer；当前页面会在导航中高亮并带 `aria-current="page"`。两个行业子页沿用同一套 Header / Footer，并在 Industries 项高亮。
+十一个主导航入口共用同一套 Header（桌面 + 手机菜单均 11 项）和五栏 Footer；当前页面会在导航中高亮并带 `aria-current="page"`。两个行业子页沿用同一套 Header / Footer，并在 Industries 项高亮；两篇文章页在 Blog 项高亮。
 
 ## 新增支持页面
 
@@ -105,3 +109,12 @@ These replace the previous Automotive and Medical icon placeholders and use the 
 
 - Automotive — `assets/img/industries/automotive-control-board.webp`, cropped/resized/WebP-encoded from `深信大-素材包-20261222/06-更多产品实拍/新版网页_PCBA_DSC06332.webp`. A representative control-board assembly; the source pack does not confirm its exact end-industry.
 - Medical — `assets/img/industries/medical-display-board.webp`, cropped/resized/WebP-encoded from `深信大-素材包-20261222/06-更多产品实拍/新版网页_原图_DSC00188.webp`. A representative LCD display/control board; the source pack does not confirm its exact end-industry.
+
+## Resources pages added 2026-12-30
+
+- `selection-guide.html` — **PCB Selection Guide**：参照 ProtoExpress/Altium 指南的「索引 + 热门主题 + 工作流 + 细读指南」结构，包含 6 个选型决策卡片、5 步选型流程、需求/层叠与过孔/材料与铜厚/表面处理/组装/测试/报价文件 7 个章节、材料表、表面处理表、FAQ 和 2 篇推荐文章。所有数据均沿用本站已有的能力范围（2–32 层、0.1 mm microvia、1–12oz 铜、±5% TDR 阻抗等）。
+- `blog.html` — **PCB Engineering Blog**：参照 PCBWay/AdvancedPCB 的博客索引结构，包含精选最新文章 Hero、主题导航、两篇文章卡片、编辑原则、选型指南引导和 CTA。
+- `blog-pcb-surface-finish-selection.html` — 发布于 **2026-12-15**，约 1,500 词；比较六种表面处理并给出选型步骤、制图注意事项与 FAQ。
+- `blog-pcb-stackup-harsh-environments.html` — 发布于 **2026-12-30**，约 1,900 词；覆盖环境需求、层压材料、回流路径、铜与热过孔、行业验证重点、发布清单与 FAQ。
+- 共享 CSS 追加在 `assets/css/styles.css` 末尾（`RESOURCES — PCB SELECTION GUIDE, ENGINEERING BLOG & ARTICLES` 段）。
+- 新页面已加入 Header、手机菜单、Footer、sitemap.xml 与 llms.txt；样式表链接统一加 `?v=20261230-resources` 版本参数。主导航在 1320px 以下自动切换为手机抽屉菜单。

@@ -17,6 +17,12 @@
 - [Industrial Control PCB](https://liujiayi-11yy.github.io/alectra-website/industrial-control.html): boards for automation, drives and gateways; what matters and how we build them.
 - [Telecom & IoT PCB](https://liujiayi-11yy.github.io/alectra-website/telecom-iot.html): cellular, GPS, antenna-array, router and sensor boards; RF and mixed-signal priorities.
 
+## Guides and journal
+- [PCB Selection Guide](https://liujiayi-11yy.github.io/alectra-website/selection-guide.html): six decisions from requirements and stackup to materials, finish, assembly, test and a quotation-ready RFQ package.
+- [PCB Engineering Blog](https://liujiayi-11yy.github.io/alectra-website/blog.html): practical articles on PCB design, materials and manufacturing decisions.
+- [How to Choose a PCB Surface Finish](https://liujiayi-11yy.github.io/alectra-website/blog-pcb-surface-finish-selection.html) — published 2026-12-15: ENIG, HASL, OSP, immersion silver, immersion tin, and hard or soft gold compared for solderability, flatness, wear and shelf life.
+- [Designing a PCB Stackup for Harsh Environments](https://liujiayi-11yy.github.io/alectra-website/blog-pcb-stackup-harsh-environments.html) — published 2026-12-30: laminate families, return-path architecture, copper balance, thermal vias and qualification for industrial, automotive and medical electronics.
+
 ## Capability themes
 - PCB fabrication: 2–32 layers, HDI and laser microvias, heavy copper, rigid-flex, metal-core and PTFE laminates.
 - SMT assembly: 9 SMT lines and 4 DIP lines, 01005 and 0201 components, BGA/QFP/QFN/micro-BGA/PoP, 3D SPI and 100% AOI.
