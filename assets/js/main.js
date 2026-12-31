@@ -629,3 +629,63 @@
     }
   });
 })();
+
+/* ---------- Get a Quote: load a configuration from the price calculator ---------- */
+(() => {
+  'use strict';
+
+  const form = document.getElementById('quote-request-form');
+  if (!form) return;
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('from') !== 'calculator') return;
+
+  const setSelect = (id, value) => {
+    const select = form.querySelector(`#${id}`);
+    if (!select) return;
+    const valid = Array.from(select.options).some((option) => option.value === value);
+    if (valid) select.value = value;
+  };
+  const setValue = (id, value) => {
+    const field = form.querySelector(`#${id}`);
+    if (field) field.value = value;
+  };
+
+  const layers = params.get('layers') || '';
+  const thickness = params.get('thickness') || '';
+  const finish = params.get('finish') || '';
+  const width = Number.parseFloat(params.get('width') || '');
+  const height = Number.parseFloat(params.get('height') || '');
+  const quantityNumber = Number.parseInt(params.get('quantity') || '', 10);
+
+  setSelect('quote-layers', layers);
+  setSelect('quote-thickness', thickness);
+  setSelect('quote-finish', finish);
+  if (Number.isFinite(quantityNumber) && quantityNumber >= 1 && quantityNumber <= 10000) {
+    setValue('quote-quantity', String(quantityNumber));
+  }
+  if (Number.isFinite(width) && Number.isFinite(height)) {
+    setValue('quote-size', `${Math.round(width)} × ${Math.round(height)} mm`);
+  }
+
+  const price = params.get('price') || '';
+  const range = params.get('range') || '';
+  const days = params.get('days') || '';
+  const note = form.querySelector('#quote-notes');
+  if (note && !note.value.trim()) {
+    const lines = ['Loaded from the online price calculator.'];
+    if (/^\d+$/.test(price)) lines.push(`Reference estimate: USD ${price}${/^\d+-\d+$/.test(range) ? ` (range USD ${range.replace('-', '–')})` : ''}.`);
+    if (/^\d+-\d+$/.test(days)) lines.push(`Estimated production window: ${days.replace('-', '–')} business days, before transit.`);
+    lines.push('These figures are indicative only and are subject to engineering review and a written quotation.');
+    note.value = lines.join('\n') + '\n\n';
+  }
+
+  const head = form.querySelector('.form-head');
+  if (head) {
+    const notice = document.createElement('p');
+    notice.className = 'calc-prefill-note';
+    notice.setAttribute('role', 'status');
+    notice.innerHTML = '<strong>Calculator selections loaded.</strong> Review the prefilled details below, add your contact information and project notes, then submit for a formal quotation.';
+    head.insertAdjacentElement('afterend', notice);
+  }
+})();

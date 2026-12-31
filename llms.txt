@@ -11,6 +11,7 @@
 - [Frequently Asked Questions](https://liujiayi-11yy.github.io/alectra-website/faq.html): ten answers on pricing, lead times, fabrication, materials, assembly, quality and shipping.
 - [Shipping & Delivery](https://liujiayi-11yy.github.io/alectra-website/shipping.html): packaging, lead time, freight and trade terms, and tracking — final details subject to quotation.
 - [Get a Quote](https://liujiayi-11yy.github.io/alectra-website/quote.html): RFQ form for quantity, layers, dimensions, thickness, surface finish, lead time, Gerber availability and contact email.
+- [PCB Price Calculator](https://liujiayi-11yy.github.io/alectra-website/price): interactive bare-board reference estimator for layers, thickness, dimensions, quantity and surface finish, with USD price range, indicative lead time and quote-form handoff.
 
 ## Industries
 - [Industries We Serve](https://liujiayi-11yy.github.io/alectra-website/industries.html): six industries and how Alectra.com supports each.
@@ -28,6 +29,11 @@
 - SMT assembly: 9 SMT lines and 4 DIP lines, 01005 and 0201 components, BGA/QFP/QFN/micro-BGA/PoP, 3D SPI and 100% AOI.
 - Testing and inspection: digital X-ray, flying probe, ICT and functional test, traceability documentation.
 - Turnkey: BOM sourcing, conformal coating or potting, cable assembly, box build and system integration.
+
+## Legal and trust
+- [Privacy Policy](https://liujiayi-11yy.github.io/alectra-website/privacy.html): what the website and forms collect, how information is used and shared, retention, security and privacy rights.
+- [Terms of Service](https://liujiayi-11yy.github.io/alectra-website/terms.html): website use, reference estimates, quotations, orders, payment, lead times, delivery, quality and after-sales support.
+- The custom 404 page is served automatically for missing routes on GitHub Pages.
 
 ## Contact
 Project enquiries: 2280910143@qq.com

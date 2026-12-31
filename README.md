@@ -1,4 +1,4 @@
-# Alectra.com — 英文官网（十一项主导航 + 行业与资源页版）
+# Alectra.com — 英文官网（十二项主导航 + 行业、资源、法律与报价器）
 
 按选定的 **01 · 深蓝蓝图（Precision Blueprint）** 方向制作。全英文、全无衬线字体，纯 HTML / CSS / JS，无构建步骤。
 
@@ -8,7 +8,7 @@
 
 本轮新增内容总览：`previews/upgrade-highlights.png`
 
-## 网站页面（11 个主导航入口 + 2 个行业子页 + 2 篇博客文章）
+## 网站页面（12 个主导航入口 + 2 个行业子页 + 2 篇博客文章）
 
 | 文件 | 导航名称 | 内容 |
 |---|---|---|
@@ -26,9 +26,13 @@
 | `blog.html` | Blog | **PCB Engineering Blog 博客首页**：最新文章 Hero、两篇带日期/阅读时长的文章卡片、编辑原则、选型指南引导 |
 | `blog-pcb-surface-finish-selection.html` | — | 博客文章，**2026-12-15**：How to Choose a PCB Surface Finish（ENIG/HASL/OSP/浸银/浸锡/硬金软金对比） |
 | `blog-pcb-stackup-harsh-environments.html` | — | 博客文章，**2026-12-30**：Designing a PCB Stackup for Harsh Environments（材料、层叠、铜平衡、热过孔、行业验证） |
+| `price.html`（链接 `/price`） | Price | **PCB Price Calculator 报价器**：浏览器内实时计算，层数、板厚、尺寸、数量、表面处理；显示参考价 USD、价格区间、预计生产天数；可带参数跳转预填 Get a Quote 表单 |
+| `privacy.html` | — | **Privacy Policy 隐私政策**：信息收集、用途、法律依据、共享、Calculator、Cookies、保留、安全、跨境、权利、儿童、第三方链接、变更与联系 |
+| `terms.html` | — | **Terms of Service 服务条款**：网站使用、参考估价、报价、订单、客户文件与知识产权、付款、交期与交付、取消、售后、保证、责任限制、法规与争议解决 |
+| `404.html` | — | **Custom 404 page**：Page not found、Back to Home、Get a Quote + 六个常用页面导航；绝对站内链接确保任意错误路径都能正常加载样式与链接 |
 | `quote.html` | Quote | Get a Quote：数量、层数、尺寸、板厚、表面处理、交期、Gerber 文件和邮箱的 RFQ 表单，接入与 Contact 相同的提交渠道 |
 
-十一个主导航入口共用同一套 Header（桌面 + 手机菜单均 11 项）和五栏 Footer；当前页面会在导航中高亮并带 `aria-current="page"`。两个行业子页沿用同一套 Header / Footer，并在 Industries 项高亮；两篇文章页在 Blog 项高亮。
+十二个主导航入口共用同一套 Header（桌面 + 手机菜单均 12 项）和五栏 Footer；当前页面会在导航中高亮并带 `aria-current="page"`。两个行业子页沿用同一套 Header / Footer，并在 Industries 项高亮；两篇文章页在 Blog 项高亮。
 
 ## 新增支持页面
 
@@ -118,3 +122,13 @@ These replace the previous Automotive and Medical icon placeholders and use the 
 - `blog-pcb-stackup-harsh-environments.html` — 发布于 **2026-12-30**，约 1,900 词；覆盖环境需求、层压材料、回流路径、铜与热过孔、行业验证重点、发布清单与 FAQ。
 - 共享 CSS 追加在 `assets/css/styles.css` 末尾（`RESOURCES — PCB SELECTION GUIDE, ENGINEERING BLOG & ARTICLES` 段）。
 - 新页面已加入 Header、手机菜单、Footer、sitemap.xml 与 llms.txt；样式表链接统一加 `?v=20261230-resources` 版本参数。主导航在 1320px 以下自动切换为手机抽屉菜单。
+
+## Legal, trust and price calculator pages added 2026-12-31
+
+- `privacy.html` — 重建为完整 Privacy Policy，日期 **December 31, 2026**。按 PCBWay / JLCPCB 常见隐私结构组织，但文案为本站原创；新增信息收集分类、法律依据、共享、Cookie/分析、保留、安全、跨境、权利、儿童、第三方链接、变更和联系等章节，并补充报价器本地计算与表单预填说明。
+- `terms.html` — 重建并改名为 **Terms of Service**，日期 **December 31, 2026**。按 JLCPCB / NextPCB 条款结构组织但未照抄；覆盖参考估价非约束、书面报价、订单确认、客户文件与知识产权、付款/税费、交期/交付、取消/变更、质量/售后、保证、责任限制、网站 IP、第三方服务、隐私、变更、适用法律与争议解决。
+- `price.html` — 路由 `/price`（GitHub Pages 可直接访问），交互式裸板报价器。输入层数、板厚、尺寸、数量、表面处理后实时显示 USD 参考价、参考区间、预计生产天数；点击 “Send configuration for a firm quote” 会把参数带入 `quote.html` 并预填数量/层数/尺寸/板厚/表面处理及参考备注；纯前端计算，不收集付款信息。
+- `404.html` — GitHub Pages 自定义 404。使用 `/alectra-website/` 绝对路径的 CSS/JS 与导航，保证在任意错误 URL 下仍可正常显示；包含 `noindex, follow`。
+- `assets/js/calculator.js` — 报价器逻辑；`assets/js/main.js` 末尾新增报价器参数预填 quote 表单的代码。`quote.html` 左侧新增报价器入口提示。
+- 导航新增 **Price**（桌面/手机菜单共 12 项），Footer Explore 新增 **Price calculator**，法律链接文案改为 **Privacy Policy / Terms of Service**；所有页面样式表版本为 `?v=20261231-legal-price`。
+- 新增 OG 分享图：`assets/img/og/price.jpg`、`privacy.jpg`、`terms.jpg`。Sitemap 加入 `/price` 并更新法律页 lastmod；404 未加入 sitemap。
