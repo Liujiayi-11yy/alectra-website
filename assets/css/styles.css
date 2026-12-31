@@ -5792,3 +5792,12 @@ button { color: inherit; }
   .mobile-menu-kicker { margin-top: 12px; }
   .mobile-menu-foot { padding-top: 14px; }
 }
+
+/* ---------- All-page primary navigation (15 links) ---------- */
+.nav-desktop { gap: clamp(5px, 0.68vw, 10px); }
+@media (max-width: 700px) {
+  .mobile-nav a { padding: 3px 0; gap: 12px; font-size: clamp(20px, 5.3vw, 30px); }
+  .mobile-nav-num { font-size: 8px; }
+  .mobile-menu-kicker { margin-top: 11px; }
+  .mobile-menu-foot { padding-top: 12px; }
+}

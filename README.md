@@ -1,4 +1,4 @@
-# Alectra.com — 英文官网（十二项主导航 + 行业、资源、法律与报价器）
+# Alectra.com — 英文官网（十五项主导航，全部独立页面）
 
 按选定的 **01 · 深蓝蓝图（Precision Blueprint）** 方向制作。全英文、全无衬线字体，纯 HTML / CSS / JS，无构建步骤。
 
@@ -8,7 +8,7 @@
 
 本轮新增内容总览：`previews/upgrade-highlights.png`
 
-## 网站页面（12 个主导航入口 + 2 个行业子页 + 2 篇博客文章）
+## 网站页面（19 个独立 HTML 页面；15 个直接主导航入口 + 2 个行业子页 + 2 篇文章详情页）
 
 | 文件 | 导航名称 | 内容 |
 |---|---|---|
@@ -32,7 +32,7 @@
 | `404.html` | — | **Custom 404 page**：Page not found、Back to Home、Get a Quote + 六个常用页面导航；绝对站内链接确保任意错误路径都能正常加载样式与链接 |
 | `quote.html` | Quote | Get a Quote：数量、层数、尺寸、板厚、表面处理、交期、Gerber 文件和邮箱的 RFQ 表单，接入与 Contact 相同的提交渠道 |
 
-十二个主导航入口共用同一套 Header（桌面 + 手机菜单均 12 项）和五栏 Footer；当前页面会在导航中高亮并带 `aria-current="page"`。两个行业子页沿用同一套 Header / Footer，并在 Industries 项高亮；两篇文章页在 Blog 项高亮。
+十五个主导航入口共用同一套 Header（桌面 + 手机菜单均 15 项）和五栏 Footer；当前页面会在导航中高亮并带 `aria-current="page"`。Privacy、Terms、404 也已作为独立链接出现在桌面和手机菜单中。两个行业子页沿用同一套 Header / Footer，并在 Industries 项高亮；两篇文章页在 Blog 项高亮。
 
 ## 新增支持页面
 
@@ -132,3 +132,10 @@ These replace the previous Automotive and Medical icon placeholders and use the 
 - `assets/js/calculator.js` — 报价器逻辑；`assets/js/main.js` 末尾新增报价器参数预填 quote 表单的代码。`quote.html` 左侧新增报价器入口提示。
 - 导航新增 **Price**（桌面/手机菜单共 12 项），Footer Explore 新增 **Price calculator**，法律链接文案改为 **Privacy Policy / Terms of Service**；所有页面样式表版本为 `?v=20261231-legal-price`。
 - 新增 OG 分享图：`assets/img/og/price.jpg`、`privacy.jpg`、`terms.jpg`。Sitemap 加入 `/price` 并更新法律页 lastmod；404 未加入 sitemap。
+
+## Final all-pages menu update (2026-12-31)
+
+- 主菜单现在有 **15 个直接链接**：Home / Products / Industries / Guides / Blog / About / Contact / How It Works / FAQ / Shipping / Price / Quote / Privacy / Terms / 404。
+- Privacy、Terms、404 不再只在 Footer，也全部进入桌面导航与手机抽屉菜单；对应页面在各自导航项高亮。
+- 为容纳更长的菜单，桌面导航间距更紧凑，手机菜单字号与行距同步压缩；390px / 375px 下 15 项全部可见（320px 菜单可纵向滚动）。
+- 全站 CSS 引用升级为 `?v=20261231-all-pages-menu`；19 个页面桌面/手机全部通过 0 横向溢出检查。
